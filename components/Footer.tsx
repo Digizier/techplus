@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-300 pt-8 md:pt-14 pb-20 md:pb-12 border-t border-slate-800">
       {/* 1. Value Proposition Features Bar */}
-      <div className="max-w-7xl mx-auto px-4 mb-8 md:mb-12">
+      <div className="max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 mb-8 md:mb-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 p-4 md:p-6 bg-slate-900/80 rounded-2xl md:rounded-3xl border border-slate-800/80">
           <div className="flex items-start gap-2.5 md:gap-3.5">
             <div className="p-2 md:p-2.5 bg-brand-500/10 text-brand-400 rounded-xl md:rounded-2xl shrink-0">
@@ -56,7 +56,7 @@ export default function Footer() {
       </div>
 
       {/* 2. Main Footer Grid */}
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8 lg:gap-10 mb-8 md:mb-12">
+      <div className="max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8 lg:gap-10 mb-8 md:mb-12">
         {/* Column 1: Brand Info */}
         <div className="lg:col-span-2 space-y-3 md:space-y-4">
           <Link href="/" className="inline-block">
@@ -269,7 +269,7 @@ export default function Footer() {
       </div>
 
       {/* 3. Bottom Bar: Payments & Copyright */}
-      <div className="max-w-7xl mx-auto px-4 pt-6 md:pt-8 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div className="max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 pt-6 md:pt-8 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <div className="text-center md:text-left">
           © {new Date().getFullYear()} {settings.store_name}. All Rights Reserved. NTN: {settings.ntn_number}.
         </div>

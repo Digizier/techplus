@@ -6,12 +6,9 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowRight,
-  CheckCircle2,
   Zap,
   Wrench,
   Package,
-  Clock,
-  ShieldCheck,
 } from 'lucide-react';
 import { Banner } from '@/lib/types';
 import { getBanners } from '@/lib/db';
@@ -49,6 +46,181 @@ const DEFAULT_BANNERS: Banner[] = [
   },
 ];
 
+interface TileItem {
+  label: string;
+  href: string;
+  img: string;
+  imgClass?: string;
+  spanWide?: boolean;
+}
+
+const PRODUCT_TILES: TileItem[] = [
+  {
+    label: '21V Cordless Drills',
+    href: '/shop/cordless-power-tools',
+    img: '/images/products/21v-bnktop.webp',
+  },
+  {
+    label: '13mm Hammer Drills',
+    href: '/shop/drill-machines',
+    img: '/images/products/bb0e10ce.webp',
+  },
+  {
+    label: '26mm Rotary Hilti',
+    href: '/shop/drill-machines',
+    img: '/images/products/26mm-rotary-tile.webp',
+  },
+  {
+    label: '10mm Copper Drills',
+    href: '/shop/drill-machines',
+    img: '/images/products/10mm-drill.webp',
+  },
+  {
+    label: 'Saw & Grinder Adapters',
+    href: '/shop/tool-converters',
+    img: '/images/products/saw-adapter.webp',
+  },
+  {
+    label: 'Car Polishers & Buffers',
+    href: '/shop/polishers-grinders',
+    img: '/images/products/car-polisher.webp',
+  },
+  {
+    label: 'Electrician Pliers',
+    href: '/shop/pliers-cutters',
+    img: '/images/products/plier-1000671311.webp',
+  },
+  {
+    label: 'Miter Shear Cutters',
+    href: '/shop/pipe-miter-shears',
+    img: '/images/products/miter-shear-tile.webp',
+  },
+  {
+    label: 'Used Branded Tools',
+    href: '/shop/used-branded-tools',
+    img: '/images/products/used-branded-tile.webp',
+  },
+  {
+    label: 'Electrical & Trending',
+    href: '/shop/tranding-items',
+    img: '/images/products/electrical-trending-tile.webp',
+  },
+];
+
+// 10 Services from client sticker (distinct WebP photos, clickable labels)
+const SERVICE_TILES: TileItem[] = [
+  {
+    label: 'Solar System',
+    href: '/services#service-solar',
+    img: '/images/services/solar-installation.webp',
+  },
+  {
+    label: 'Electrician',
+    href: '/services#service-electrical',
+    img: '/images/services/electrical-services.webp',
+  },
+  {
+    label: 'Air Conditioning',
+    href: '/services#service-ac',
+    img: '/images/services/air-conditioning.webp',
+  },
+  {
+    label: 'Plumbing',
+    href: '/services#service-plumbing',
+    img: '/images/services/plumbing.webp',
+  },
+  {
+    label: 'CCTV',
+    href: '/services#service-cctv',
+    img: '/images/services/cctv.webp',
+  },
+  {
+    label: 'Networking',
+    href: '/services#service-networking',
+    img: '/images/services/networking.webp',
+  },
+  {
+    label: 'Biometric',
+    href: '/services#service-cctv',
+    img: '/images/services/biometric.webp',
+  },
+  {
+    label: 'Core Cutting',
+    href: '/services#service-plumbing',
+    img: '/images/services/core-cutting.webp',
+  },
+  {
+    label: 'PABX',
+    href: '/services#service-networking',
+    img: '/images/services/pabx.webp',
+  },
+  {
+    label: 'Fire Alarm System',
+    href: '/services#service-firealarm',
+    img: '/images/services/fire-alarm-system.webp',
+  },
+];
+
+// 11 Repair Items from WE REPAIR sticker — clickable directly into booking form
+const REPAIR_TILES: TileItem[] = [
+  {
+    label: 'Home Appliances Repair',
+    href: '/services#repair-services',
+    img: '/images/repairs/home-appliances.webp',
+    spanWide: true,
+  },
+  {
+    label: 'AC Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Air Conditioner (Inverter/Split)')}#book-service`,
+    img: '/images/repairs/ac-repair.webp',
+  },
+  {
+    label: 'Cloth Iron Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Cloth Iron (Electric & Steam)')}#book-service`,
+    img: '/images/repairs/cloth-iron.webp',
+  },
+  {
+    label: 'Fridge Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Refrigerator & Deep Freezer')}#book-service`,
+    img: '/images/repairs/fridge.webp',
+  },
+  {
+    label: 'Cooler Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Ceiling & Pedestal Fan')}#book-service`,
+    img: '/images/repairs/cooler.webp',
+  },
+  {
+    label: 'Fan Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Ceiling & Pedestal Fan')}#book-service`,
+    img: '/images/repairs/fan.webp',
+  },
+  {
+    label: 'Washing Machine Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Automatic Washing Machine')}#book-service`,
+    img: '/images/repairs/washing-machine.webp',
+  },
+  {
+    label: 'Dryer Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Clothes Dryer / Spinner')}#book-service`,
+    img: '/images/repairs/dryer.webp',
+  },
+  {
+    label: 'Oven Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Microwave Oven')}#book-service`,
+    img: '/images/repairs/oven.webp',
+  },
+  {
+    label: 'Geyser Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Gas & Electric Geyser')}#book-service`,
+    img: '/images/repairs/geyser.webp',
+  },
+  {
+    label: 'Vacuum Repair',
+    href: `/services?repair=${encodeURIComponent('Repair: Vacuum Cleaner')}#book-service`,
+    img: '/images/repairs/vacuum.webp',
+  },
+];
+
 function isBuiltInBannerUrl(url?: string | null): boolean {
   if (!url) return true;
   return (
@@ -57,6 +229,8 @@ function isBuiltInBannerUrl(url?: string | null): boolean {
     url.includes('/images/banners/banner-3.svg')
   );
 }
+
+const FALLBACK_PRODUCT_THUMB = '/images/products/10mm-drill.webp';
 
 export default function HeroBanner() {
   const [banners, setBanners] = useState<Banner[]>(DEFAULT_BANNERS);
@@ -96,7 +270,6 @@ export default function HeroBanner() {
   const safeIndex = currentIndex % displayBanners.length;
   const currentBanner = displayBanners[safeIndex] || displayBanners[0];
 
-  // Determine which interactive built-in slide to show (if built-in SVG URLs are active)
   const isBuiltIn = isBuiltInBannerUrl(currentBanner.desktop_image_url);
   const slideType: 'products' | 'services' | 'repair' | 'custom' = !isBuiltIn
     ? 'custom'
@@ -118,311 +291,157 @@ export default function HeroBanner() {
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
-      className="relative w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-lg my-3 md:my-5 bg-slate-950 border border-slate-800/90 group"
+      className="relative w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-lg my-2 md:my-4 bg-slate-950 border border-slate-800/90 group"
     >
-      {/* SLIDE 1: OUR PRODUCTS (/shop) */}
+      {/* SLIDE 1: OUR PRODUCTS — Clickable Picture Grid with Text Overlay */}
       {slideType === 'products' && (
-        <Link
-          href="/shop"
-          className="block relative w-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-5 sm:p-8 md:px-12 md:py-9 transition-all"
-        >
-          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500/12 rounded-full blur-3xl pointer-events-none" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 items-center relative z-10">
-            {/* Left Copy & Product List */}
-            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand-500/20 border border-brand-500/40 text-brand-400 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider">
+        <div className="relative w-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-3.5 sm:px-10 sm:py-5 md:px-12 md:py-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 md:mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-brand-500 text-slate-950 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider">
                 <Package className="w-3.5 h-3.5" />
-                <span>100% Pure Copper Industrial Store</span>
-              </div>
-
-              <div>
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white uppercase leading-none">
-                  OUR <span className="text-brand-400">PRODUCTS</span>
-                </h2>
-                <p className="text-xs sm:text-sm md:text-base text-slate-300 font-medium mt-2 max-w-xl">
-                  Genuine heavy-duty power tools, drill machines, chainsaw converters &amp; electrician hand tools tested for Pakistani voltage.
-                </p>
-              </div>
-
-              {/* Products Highlight Tags */}
-              <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                {[
-                  '18V Cordless Drills',
-                  '13mm Impact Drills',
-                  '26mm Rotary Hilti',
-                  'Chainsaw Converters',
-                  'Electric Polishers',
-                  'Pliers & Miter Shears',
-                ].map((item) => (
-                  <span
-                    key={item}
-                    className="px-2.5 py-1 bg-slate-900/90 border border-slate-700/80 text-slate-200 rounded-lg text-[11px] sm:text-xs font-semibold"
-                  >
-                    • {item}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <span className="inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 bg-brand-500 group-hover:bg-brand-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md transition-colors">
-                  <span>Shop All Products</span>
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-emerald-400 font-bold">
-                  <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>Open Parcel Checking (COD)</span>
-                </span>
-              </div>
+                <span>Our Products</span>
+              </span>
+              <h2 className="text-sm sm:text-lg md:text-xl font-black text-white tracking-tight hidden sm:block">
+                Heavy Duty Power Tools, Converters &amp; Hand Tools
+              </h2>
             </div>
 
-            {/* Right Product Showcase Collage */}
-            <div className="lg:col-span-5 grid grid-cols-3 gap-2 sm:gap-3">
-              {[
-                {
-                  name: '13mm Hammer Drill',
-                  img: '/images/products/bb0e10ce-0145-4100-b3f6-c763792ced0f.fit_2000_2C2000_ssl_1.png',
-                },
-                {
-                  name: '10mm Copper Drill',
-                  img: '/images/products/Polish_20201014_203208731-removebg-preview.resize_300_2C300_ssl_1.png',
-                },
-                {
-                  name: '26mm Hilti Drill',
-                  img: '/images/products/26mm-dewalt.resize_300_2C197_ssl_1.png',
-                },
-                {
-                  name: 'Chainsaw Adapter',
-                  img: '/images/products/collage.fit_1000_2C800_ssl_1.png',
-                },
-                {
-                  name: '9-in-1 Pliers',
-                  img: '/images/products/1000671311.resize_300_2C300_ssl_1.png',
-                },
-                {
-                  name: 'Miter Shear',
-                  img: '/images/products/90_degree_edge_tool-removebg-preview.resize_300_2C300_ssl_1.png',
-                },
-              ].map((prod) => (
-                <div
-                  key={prod.name}
-                  className="bg-white/95 rounded-xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center border border-white/10 shadow-sm"
-                >
-                  <img
-                    src={prod.img}
-                    alt={prod.name}
-                    width={100}
-                    height={100}
-                    style={{ aspectRatio: '1 / 1' }}
-                    loading="eager"
-                    fetchPriority="high"
-                    className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
-                  />
-                  <span className="text-[10px] sm:text-[11px] font-bold text-slate-900 leading-tight mt-1 line-clamp-1">
-                    {prod.name}
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-brand-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors"
+            >
+              <span>Explore All Products</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
+            {PRODUCT_TILES.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="group/tile relative h-24 sm:h-28 md:h-32 rounded-xl md:rounded-2xl overflow-hidden bg-white border border-slate-700/80 hover:border-brand-400 shadow-sm hover:shadow-md transition-all block"
+              >
+                <img
+                  src={item.img}
+                  alt={item.label}
+                  loading="eager"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (!img.src.endsWith(FALLBACK_PRODUCT_THUMB)) {
+                      img.src = FALLBACK_PRODUCT_THUMB;
+                    }
+                  }}
+                  className="w-full h-full object-contain p-2 pb-7 transition-transform duration-300 group-hover/tile:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent pt-4 pb-1.5 px-2 text-center">
+                  <span className="text-[11px] sm:text-xs font-black text-white group-hover/tile:text-brand-400 transition-colors line-clamp-1 drop-shadow-xs">
+                    {item.label}
                   </span>
                 </div>
-              ))}
-            </div>
+              </Link>
+            ))}
           </div>
-        </Link>
+        </div>
       )}
 
-      {/* SLIDE 2: OUR SERVICES (/services) */}
+      {/* SLIDE 2: OUR SERVICES — 10 Clickable Picture Cards (No Center Filler) */}
       {slideType === 'services' && (
-        <Link
-          href="/services"
-          className="block relative w-full bg-gradient-to-br from-slate-950 via-emerald-950/50 to-slate-950 text-white p-5 sm:p-8 md:px-12 md:py-9 transition-all"
-        >
-          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/12 rounded-full blur-3xl pointer-events-none" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 items-center relative z-10">
-            {/* Left Copy & Full Services List */}
-            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider">
+        <div className="relative w-full bg-gradient-to-br from-slate-950 via-emerald-950/40 to-slate-950 text-white p-3.5 sm:px-10 sm:py-5 md:px-12 md:py-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 md:mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500 text-slate-950 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider">
                 <Zap className="w-3.5 h-3.5 fill-current" />
-                <span>Techplus Offering Services • Islamabad &amp; Rawalpindi</span>
-              </div>
-
-              <div>
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white uppercase leading-none">
-                  OUR <span className="text-emerald-400">SERVICES</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-300 font-medium mt-2">
-                  20+ years wide field experience &amp; Solar EPC installations since 2018. Verified doorstep technicians.
-                </p>
-              </div>
-
-              {/* All 7 Services Listed Clearly on Banner */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
-                {[
-                  '01. Solar System Installation',
-                  '02. Electrical Services',
-                  '03. Air Conditioning',
-                  '04. Plumbing & Core Cutting',
-                  '05. CCTV & Biometric',
-                  '06. PABX & Networking',
-                  '07. Fire Alarm System',
-                ].map((srv) => (
-                  <span
-                    key={srv}
-                    className="px-2.5 py-1.5 bg-slate-900/90 border border-emerald-500/30 text-slate-100 rounded-lg text-[11px] sm:text-xs font-bold truncate"
-                  >
-                    ✓ {srv}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <span className="inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 bg-emerald-500 group-hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md transition-colors">
-                  <span>View Services &amp; Book Now</span>
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-brand-300 font-bold">
-                  <Clock className="w-4 h-4 shrink-0" />
-                  <span>Response Time: 15–30 Min</span>
-                </span>
-              </div>
+                <span>Our Services</span>
+              </span>
+              <h2 className="text-sm sm:text-lg md:text-xl font-black text-white tracking-tight hidden sm:block">
+                Click Any Service to View Details &amp; Book Technician
+              </h2>
             </div>
 
-            {/* Right Work Showcase Picture */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-2.5">
-              <div className="relative rounded-xl overflow-hidden border border-slate-700 aspect-[4/3]">
-                <img
-                  src="/images/services/solar-installation.jpg"
-                  alt="Solar System Installation Islamabad"
-                  width={400}
-                  height={300}
-                  style={{ aspectRatio: '4 / 3' }}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 bg-slate-950/85 text-brand-400 text-[10px] font-bold rounded">
-                  Solar Since 2018
-                </span>
-              </div>
-              <div className="relative rounded-xl overflow-hidden border border-slate-700 aspect-[4/3]">
-                <img
-                  src="/images/services/electrical-services.jpg"
-                  alt="Licensed Electrician Services Islamabad"
-                  width={400}
-                  height={300}
-                  style={{ aspectRatio: '4 / 3' }}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 bg-slate-950/85 text-emerald-400 text-[10px] font-bold rounded">
-                  20+ Yrs Electrical
-                </span>
-              </div>
-              <div className="relative rounded-xl overflow-hidden border border-slate-700 aspect-[4/3]">
-                <img
-                  src="/images/services/air-conditioning.jpg"
-                  alt="AC Water Gun Jet Service Islamabad"
-                  width={400}
-                  height={300}
-                  style={{ aspectRatio: '4 / 3' }}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 bg-slate-950/85 text-sky-400 text-[10px] font-bold rounded">
-                  AC &amp; Gas Refill
-                </span>
-              </div>
-              <div className="relative rounded-xl overflow-hidden border border-slate-700 aspect-[4/3]">
-                <img
-                  src="/images/services/cctv-biometric.jpg"
-                  alt="CCTV Camera & Networking Islamabad"
-                  width={400}
-                  height={300}
-                  style={{ aspectRatio: '4 / 3' }}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 bg-slate-950/85 text-amber-300 text-[10px] font-bold rounded">
-                  CCTV &amp; PABX
-                </span>
-              </div>
-            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-emerald-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors"
+            >
+              <span>All Services</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-        </Link>
-      )}
 
-      {/* SLIDE 3: OUR REPAIR SERVICES (/services#repair-services) */}
-      {slideType === 'repair' && (
-        <Link
-          href="/services#repair-services"
-          className="block relative w-full bg-gradient-to-br from-slate-950 via-amber-950/35 to-slate-950 text-white p-5 sm:p-8 md:px-12 md:py-9 transition-all"
-        >
-          <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/12 rounded-full blur-3xl pointer-events-none" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 items-center relative z-10">
-            {/* Left Copy & Appliance List */}
-            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-orange-500/20 border border-orange-400/40 text-orange-300 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider">
-                <Wrench className="w-3.5 h-3.5" />
-                <span>What We Repair • Doorstep Technician Support</span>
-              </div>
-
-              <div>
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white uppercase leading-none">
-                  OUR <span className="text-brand-400">REPAIR SERVICES</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-300 font-medium mt-2">
-                  Fast fault diagnostics, genuine spare parts &amp; pure copper motor repairs for all home and office appliances.
-                </p>
-              </div>
-
-              {/* Everyday Appliances We Repair */}
-              <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                {[
-                  'Air Conditioner',
-                  'Washing Machine',
-                  'Electric Iron',
-                  'Gas & Electric Geyser',
-                  'Refrigerator & Freezer',
-                  'Microwave Oven',
-                  'Juicer & Blender',
-                  'Vacuum Cleaner',
-                  'Clothes Dryer',
-                  'Ceiling & Pedestal Fan',
-                ].map((appliance) => (
-                  <span
-                    key={appliance}
-                    className="px-2.5 py-1 bg-slate-900/90 border border-orange-500/30 text-slate-100 rounded-lg text-[11px] sm:text-xs font-bold"
-                  >
-                    🔧 {appliance}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <span className="inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 bg-brand-500 group-hover:bg-brand-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md transition-colors">
-                  <span>Book Repair Service Now</span>
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-emerald-400 font-bold">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Same-Day Twin Cities Visit</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Right Visual Showcase */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-2.5">
-              <div className="relative rounded-xl overflow-hidden border border-slate-700 aspect-[4/3] col-span-2 sm:col-span-1 lg:col-span-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
+            {SERVICE_TILES.map((srv) => (
+              <Link
+                key={srv.label}
+                href={srv.href}
+                className="group/tile relative h-24 sm:h-28 md:h-32 rounded-xl md:rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/90 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all block"
+              >
                 <img
-                  src="/images/services/air-conditioning.jpg"
-                  alt="Appliance and AC Repair Technicians Islamabad"
-                  width={600}
-                  height={380}
-                  style={{ aspectRatio: '16 / 10' }}
-                  className="w-full h-40 sm:h-48 object-cover"
+                  src={srv.img}
+                  alt={srv.label}
+                  loading="eager"
+                  className={`w-full h-full object-cover ${srv.imgClass || 'object-center'} transition-transform duration-500 group-hover/tile:scale-105`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
-                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs font-bold">
-                  <span className="text-white">Doorstep Fault Diagnosis</span>
-                  <span className="px-2 py-0.5 bg-brand-500 text-slate-950 rounded text-[10px] font-black">
-                    Testing Warranty
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-2 text-center">
+                  <span className="inline-block px-2 py-0.5 rounded-md bg-slate-950/70 text-[11px] sm:text-xs md:text-[13px] font-black text-white group-hover/tile:text-brand-400 transition-colors drop-shadow-sm">
+                    {srv.label}
                   </span>
                 </div>
-              </div>
-            </div>
+              </Link>
+            ))}
           </div>
-        </Link>
+        </div>
+      )}
+
+      {/* SLIDE 3: OUR REPAIR SERVICES — 11 Clickable Appliance Repair Picture Cards */}
+      {slideType === 'repair' && (
+        <div className="relative w-full bg-gradient-to-br from-slate-950 via-amber-950/30 to-slate-950 text-white p-3.5 sm:px-10 sm:py-5 md:px-12 md:py-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 md:mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-brand-500 text-slate-950 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider">
+                <Wrench className="w-3.5 h-3.5" />
+                <span>We Repair</span>
+              </span>
+              <h2 className="text-sm sm:text-lg md:text-xl font-black text-white tracking-tight hidden sm:block">
+                Click Any Appliance to Book Doorstep Repair
+              </h2>
+            </div>
+
+            <Link
+              href="/services#repair-services"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-brand-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors"
+            >
+              <span>All Repair Services</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5 md:gap-3">
+            {REPAIR_TILES.map((rep) => (
+              <Link
+                key={rep.label}
+                href={rep.href}
+                className={`group/tile relative h-24 sm:h-28 md:h-32 rounded-xl md:rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/90 hover:border-brand-400 shadow-sm hover:shadow-md transition-all block ${
+                  rep.spanWide ? 'col-span-2' : ''
+                }`}
+              >
+                <img
+                  src={rep.img}
+                  alt={rep.label}
+                  loading="eager"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover/tile:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-1.5 sm:p-2 text-center">
+                  <span className="inline-block px-2 py-0.5 rounded-md bg-slate-950/75 text-[11px] sm:text-xs font-black text-white group-hover/tile:text-brand-400 transition-colors drop-shadow-sm leading-tight">
+                    {rep.label}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
       )}
 
       {/* CUSTOM UPLOADED IMAGE BANNER FALLBACK (from Admin Panel) */}
@@ -467,7 +486,7 @@ export default function HeroBanner() {
                 (prev) => (prev - 1 + displayBanners.length) % displayBanners.length
               );
             }}
-            className="hidden sm:flex absolute left-2 md:left-3 top-1/2 -translate-y-1/2 z-20 p-2 bg-slate-950/75 hover:bg-slate-900 text-white rounded-full backdrop-blur-xs transition-all border border-white/15 opacity-75 group-hover:opacity-100"
+            className="hidden sm:flex absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 z-20 p-2 bg-slate-950/80 hover:bg-slate-900 text-white rounded-full backdrop-blur-xs transition-all border border-white/15 opacity-75 group-hover:opacity-100"
             aria-label="Previous Banner"
           >
             <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
@@ -479,7 +498,7 @@ export default function HeroBanner() {
               e.stopPropagation();
               setCurrentIndex((prev) => (prev + 1) % displayBanners.length);
             }}
-            className="hidden sm:flex absolute right-2 md:right-3 top-1/2 -translate-y-1/2 z-20 p-2 bg-slate-950/75 hover:bg-slate-900 text-white rounded-full backdrop-blur-xs transition-all border border-white/15 opacity-75 group-hover:opacity-100"
+            className="hidden sm:flex absolute right-2 md:right-2.5 top-1/2 -translate-y-1/2 z-20 p-2 bg-slate-950/80 hover:bg-slate-900 text-white rounded-full backdrop-blur-xs transition-all border border-white/15 opacity-75 group-hover:opacity-100"
             aria-label="Next Banner"
           >
             <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
@@ -487,7 +506,7 @@ export default function HeroBanner() {
         </>
       )}
 
-      {/* Bottom Slide Switcher Pills (Clear Labels: Products | Services | Repair) */}
+      {/* Bottom Slide Switcher Pills */}
       {displayBanners.length > 1 && (
         <div className="bg-slate-950/95 border-t border-slate-800/80 px-2.5 sm:px-3 py-2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           {displayBanners.map((bnr, i) => {

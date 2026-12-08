@@ -27,7 +27,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
     <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-brand-500 selection:text-slate-950">
       <ScrollToTop />
       <Header />
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-4 md:py-6">
+      <main className="flex-1 max-w-[1800px] w-full mx-auto px-3 sm:px-5 lg:px-8 py-4 md:py-6">
         {children}
       </main>
       <Footer />

@@ -54,15 +54,14 @@ export default function ShopClient({
     }
   }, [categories.length]);
 
-  // Fetch Products on client filter changes (Strictly 8 items per page)
+  // Fetch Products on client mount & filter changes (Strictly 8 items per page)
   useEffect(() => {
-    // Skip initial fetch if using pre-rendered data with defaults
-    if (currentPage === 1 && !selectedCat && !search && sortBy === 'newest' && initialProducts.length > 0) {
-      return;
-    }
+    let cancelled = false;
+    const isDefaultInitial =
+      currentPage === 1 && !selectedCat && !search && sortBy === 'newest' && initialProducts.length > 0;
 
-    async function loadData() {
-      setLoading(true);
+    async function loadData(silent = false) {
+      if (!silent) setLoading(true);
       const res = await getProducts({
         page: currentPage,
         limit: 8, // STRICT 8 items pagination
@@ -71,12 +70,21 @@ export default function ShopClient({
         sortBy,
       });
 
-      setProducts(res.products);
-      setTotalCount(res.totalCount);
-      setLoading(false);
+      if (!cancelled) {
+        setProducts(res.products);
+        setTotalCount(res.totalCount);
+        setLoading(false);
+      }
     }
 
-    loadData();
+    loadData(isDefaultInitial);
+
+    const handleRefresh = () => loadData(true);
+    window.addEventListener('tp_products_updated', handleRefresh);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('tp_products_updated', handleRefresh);
+    };
   }, [currentPage, selectedCat, search, sortBy]);
 
   const totalPages = Math.ceil(totalCount / 8);

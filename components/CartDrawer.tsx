@@ -7,6 +7,7 @@ import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, Truck, Tag, Check } fr
 import { useCart } from '@/lib/cart-context';
 import { useSettings } from '@/lib/settings-context';
 import { validateCoupon } from '@/lib/db';
+import { resolveImageUrl } from '@/lib/image-utils';
 
 export default function CartDrawer() {
   const router = useRouter();
@@ -132,8 +133,14 @@ export default function CartDrawer() {
                   {/* Thumbnail */}
                   <div className="w-20 h-20 bg-white rounded-xl border border-slate-200 flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
                     <img
-                      src={product.thumbnail_url || '/images/products/Polish_20201014_203208731-removebg-preview.png'}
+                      src={resolveImageUrl(product.thumbnail_url, { fallbackLocal: '/images/products/10mm-drill.webp' })}
                       alt={product.title}
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (!img.src.endsWith('/images/products/10mm-drill.webp')) {
+                          img.src = '/images/products/10mm-drill.webp';
+                        }
+                      }}
                       className="max-h-full max-w-full object-contain"
                     />
                   </div>

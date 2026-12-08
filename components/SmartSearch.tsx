@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Search, X, CheckCircle2, ArrowRight } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { Product } from '@/lib/types';
+import { resolveImageUrl } from '@/lib/image-utils';
 
 // Common Pakistani Hinglish / Roman Urdu keywords dictionary
 const HINGLISH_SYNONYMS: Record<string, string[]> = {
@@ -186,10 +187,17 @@ export default function SmartSearch({ isMobile = false, onNavigate }: SmartSearc
                     <div className="w-12 h-12 bg-white rounded-xl border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
                       <img
                         src={
-                          product.thumbnail_url ||
-                          '/images/products/Polish_20201014_203208731-removebg-preview.png'
+                          product.thumbnail_url
+                            ? resolveImageUrl(product.thumbnail_url)
+                            : '/images/products/10mm-drill.webp'
                         }
                         alt=""
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (!img.src.endsWith('/images/products/10mm-drill.webp')) {
+                            img.src = '/images/products/10mm-drill.webp';
+                          }
+                        }}
                         className="max-h-full max-w-full object-contain"
                       />
                     </div>

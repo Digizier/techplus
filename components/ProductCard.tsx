@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ShoppingCart, Zap, CheckCircle2 } from 'lucide-react';
@@ -12,10 +12,14 @@ interface ProductCardProps {
   product: Product;
 }
 
+const FALLBACK_CARD_IMAGE = '/images/products/10mm-drill.webp';
+
 export default function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
   const { addToCart } = useCart();
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imgSrc, setImgSrc] = useState<string>('');
   const [isAdding, setIsAdding] = useState(false);
 
   // Calculate discount percentage
@@ -29,7 +33,18 @@ export default function ProductCard({ product }: ProductCardProps) {
   const rawImage =
     product.thumbnail_url ||
     (product.images && product.images.length > 0 ? product.images[0] : '');
-  const imageUrl = resolveImageUrl(rawImage);
+  const resolvedUrl = resolveImageUrl(rawImage);
+  const activeSrc = imgSrc || resolvedUrl;
+
+  useEffect(() => {
+    setImgSrc('');
+    // If browser already cached/loaded image before hydration, clear shimmer immediately
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImageLoaded(true);
+    } else {
+      setImageLoaded(false);
+    }
+  }, [resolvedUrl]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -66,17 +81,21 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
         <img
-          src={imageUrl}
+          ref={imgRef}
+          src={activeSrc}
           alt={`${product.title} - Techplus Pakistan Power Tools`}
           width={300}
           height={300}
           style={{ aspectRatio: '1 / 1' }}
-          loading="lazy"
           decoding="async"
           onLoad={() => setImageLoaded(true)}
-          className={`max-h-full max-w-full object-contain transform group-hover:scale-105 transition-transform duration-300 ${
-            imageLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          onError={() => {
+            if (activeSrc !== FALLBACK_CARD_IMAGE) {
+              setImgSrc(FALLBACK_CARD_IMAGE);
+            }
+            setImageLoaded(true);
+          }}
+          className="max-h-full max-w-full object-contain transform group-hover:scale-105 transition-transform duration-300 relative z-[1]"
         />
       </Link>
 

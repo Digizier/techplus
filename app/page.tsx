@@ -173,6 +173,24 @@ export default function HomePage() {
     return [...list, ...list];
   }, [homeCategories]);
 
+  const partnerBrandsRow1 = [
+    { name: 'Huawei', file: 'huawei.svg' },
+    { name: 'LG', file: 'lg.svg' },
+    { name: 'Hikvision', file: 'hikvision.svg' },
+    { name: 'Knox', file: 'knox.svg' },
+    { name: 'Panasonic', file: 'panasonic.svg' },
+    { name: 'Dahua Technology', file: 'dahua.svg' },
+    { name: 'SAJ', file: 'saj.svg' },
+    { name: 'TP-Link', file: 'tplink.svg' },
+    { name: 'GoodWe', file: 'goodwe.svg' },
+    { name: 'Jinko Solar', file: 'jinkosolar.svg' },
+  ];
+
+  const partnerBrandsRow2 = [
+    ...partnerBrandsRow1.slice(5),
+    ...partnerBrandsRow1.slice(0, 5),
+  ];
+
   const brandLogos = [
     { name: 'Dawlance', file: 'Dawlance-logo.png' },
     { name: 'Gree', file: 'Gree-logo.png' },
@@ -296,8 +314,54 @@ export default function HomePage() {
         }}
       />
 
-      {/* 1. Dynamic Hero Banner (Pure Responsive Image - No text overlay) */}
+      {/* 1. Dynamic Hero Banner (Clickable Image Tiles with Text Overlay) */}
       <HeroBanner />
+
+      {/* 1b. Continuous Dual-Direction Partner Brands Marquee (Below Hero Banner) */}
+      <section
+        aria-label="Official Partner Brands"
+        className="bg-white rounded-2xl border border-slate-200/80 py-3 px-2 sm:px-4 shadow-2xs overflow-hidden space-y-2 marquee-track"
+      >
+        {/* Row 1: Right to Left */}
+        <div className="overflow-hidden">
+          <div className="animate-marquee-rtl items-center gap-3 sm:gap-4">
+            {[...partnerBrandsRow1, ...partnerBrandsRow1].map((brand, idx) => (
+              <div
+                key={`r1-${brand.name}-${idx}`}
+                className="h-11 sm:h-12 w-28 sm:w-36 px-3 bg-slate-50/90 hover:bg-white rounded-xl border border-slate-100 hover:border-brand-300 flex items-center justify-center shrink-0 transition-all"
+              >
+                <img
+                  src={`/images/partners/${brand.file}`}
+                  alt={brand.name}
+                  width={130}
+                  height={40}
+                  className="max-h-7 sm:max-h-8 max-w-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2: Left to Right */}
+        <div className="overflow-hidden">
+          <div className="animate-marquee-ltr items-center gap-3 sm:gap-4">
+            {[...partnerBrandsRow2, ...partnerBrandsRow2].map((brand, idx) => (
+              <div
+                key={`r2-${brand.name}-${idx}`}
+                className="h-11 sm:h-12 w-28 sm:w-36 px-3 bg-slate-50/90 hover:bg-white rounded-xl border border-slate-100 hover:border-brand-300 flex items-center justify-center shrink-0 transition-all"
+              >
+                <img
+                  src={`/images/partners/${brand.file}`}
+                  alt={brand.name}
+                  width={130}
+                  height={40}
+                  className="max-h-7 sm:max-h-8 max-w-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 2. COMPACT SERVICES & LICENSED ELECTRICIAN DETAILS (Voice Note 5: Clean concise details, not an oversized banner) */}
       <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3.5">

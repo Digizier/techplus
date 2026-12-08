@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Sun,
@@ -52,6 +52,17 @@ export default function ServicesClient() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
+  // Auto-select service/repair type when navigated from Hero Banner (?repair=...)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const repairParam = params.get('repair');
+      if (repairParam) {
+        setFormData((prev) => ({ ...prev, service_type: repairParam }));
+      }
+    }
+  }, []);
+
   const coreServices = [
     {
       id: 'solar',
@@ -60,7 +71,7 @@ export default function ServicesClient() {
       shortTitle: 'Solar Installation',
       bookingValue: 'Solar System Installation (Since 2018)',
       subtitle: 'On-Grid, Hybrid & IESCO Net-Metering Solutions Since 2018',
-      image: '/images/services/solar-installation.jpg',
+      image: '/images/services/solar-installation.webp',
       alt: 'Residential rooftop solar system installation Islamabad Techplus',
       badge: 'Since 2018 • Solar EPC',
       topSummary: 'Tier-1 Jinko panels, GoodWe/Huawei inverters & complete IESCO green meter setup.',
@@ -84,7 +95,7 @@ export default function ServicesClient() {
       shortTitle: 'Electrical Services',
       bookingValue: 'Electrical Services (20+ Years Experience)',
       subtitle: 'Licensed Electrician • 20+ Years Experience in Islamabad & Rawalpindi',
-      image: '/images/services/electrical-services.jpg',
+      image: '/images/services/electrical-services.webp',
       alt: 'Professional licensed electrician distribution board wiring Islamabad Techplus',
       badge: '20+ Yrs Exp • Licensed',
       topSummary: 'House rewiring, DB load balancing, 3-phase faults & 24/7 short-circuit emergencies.',
@@ -108,7 +119,7 @@ export default function ServicesClient() {
       shortTitle: 'Air Conditioning',
       bookingValue: 'Air Conditioning (Wash & Gas Charging)',
       subtitle: 'Master Water-Gun Chemical Wash, Gas Refill & Inverter PCB Repair',
-      image: '/images/services/air-conditioning.jpg',
+      image: '/images/services/air-conditioning.webp',
       alt: 'HVAC technician chemical wash split AC cleaning Islamabad Techplus',
       badge: 'Jet Wash & Gas Refill',
       topSummary: 'High-pressure chemical cleaning on wall, original R410A/R32 gas & inverter PCB fixes.',
@@ -132,7 +143,7 @@ export default function ServicesClient() {
       shortTitle: 'Plumbing & Core Cut',
       bookingValue: 'Plumbing Services & Core Cutting',
       subtitle: 'Sanitary Fittings, Leak Detection & Diamond Core Cutting (2" to 8")',
-      image: '/images/services/plumbing-core-cutting.jpg',
+      image: '/images/services/plumbing-core-cutting.webp',
       alt: 'Diamond core cutting machine and sanitary plumbing pipes Islamabad Techplus',
       badge: 'Zero-Crack Core Cut',
       topSummary: 'PPRC/CPVC heat-fused pipelines, concealed leak checks & precision concrete core cutting.',
@@ -156,7 +167,7 @@ export default function ServicesClient() {
       shortTitle: 'CCTV & Biometric',
       bookingValue: 'CCTV & Biometric Time Attendance',
       subtitle: 'Hikvision & Dahua HD/IP Cameras with Live Phone Streaming',
-      image: '/images/services/cctv-biometric.jpg',
+      image: '/images/services/cctv-biometric.webp',
       alt: 'Commercial 4K CCTV camera and biometric fingerprint time attendance terminal Islamabad Techplus',
       badge: '4K IP & Biometric',
       topSummary: 'Color night-vision IP security cameras with NVR setup & fingerprint/face time clocks.',
@@ -180,7 +191,7 @@ export default function ServicesClient() {
       shortTitle: 'PABX & Networking',
       bookingValue: 'PABX & Computer Networking',
       subtitle: 'Structured Cat6 Cabling, Server Racks & Office Intercoms',
-      image: '/images/services/pabx-networking.jpg',
+      image: '/images/services/pabx-networking.webp',
       alt: 'Enterprise server rack Cat6 patch cables and office IP PABX phone Islamabad Techplus',
       badge: 'Enterprise LAN & PABX',
       topSummary: 'Cat6 cable routing, patch panels, multi-floor TP-Link Wi-Fi mesh & office PABX.',
@@ -204,7 +215,7 @@ export default function ServicesClient() {
       shortTitle: 'Fire Alarm System',
       bookingValue: 'Fire Alarm System Installation',
       subtitle: 'Addressable & Conventional Smoke, Heat & Siren Panels',
-      image: '/images/services/fire-alarm-system.jpg',
+      image: '/images/services/fire-alarm-system.webp',
       alt: 'Commercial smoke detector and fire alarm control panel Islamabad Techplus',
       badge: 'Life & Asset Safety',
       topSummary: 'Optical smoke detectors, heat sensors, break-glass call points & loop siren panels.',

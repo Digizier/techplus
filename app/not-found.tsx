@@ -1,10 +1,63 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Wrench, Home, Search, ArrowRight } from 'lucide-react';
+import { Wrench, Home, Search } from 'lucide-react';
+import ProductDetailClient from '@/app/product/[slug]/ProductDetailClient';
+import CategoryShopClient from '@/app/shop/[category]/CategoryShopClient';
+
+type DynamicRouteMatch =
+  | { kind: 'product'; slug: string }
+  | { kind: 'category'; slug: string }
+  | { kind: 'not-found' };
 
 export default function NotFound() {
+  const [routeMatch, setRouteMatch] = useState<DynamicRouteMatch | null>(null);
+
+  useEffect(() => {
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+
+    const productMatch = pathname.match(/^\/product\/([^/]+)$/);
+    if (productMatch) {
+      setRouteMatch({ kind: 'product', slug: decodeURIComponent(productMatch[1]) });
+      return;
+    }
+
+    const categoryMatch = pathname.match(/^\/shop\/([^/]+)$/);
+    if (categoryMatch) {
+      setRouteMatch({ kind: 'category', slug: decodeURIComponent(categoryMatch[1]) });
+      return;
+    }
+
+    setRouteMatch({ kind: 'not-found' });
+  }, []);
+
+  // Avoid flashing 404 before client path check resolves dynamically added slugs
+  if (routeMatch === null) {
+    return (
+      <div className="py-12 space-y-6 animate-pulse">
+        <div className="h-6 bg-slate-200 rounded w-1/4 mb-6" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="aspect-square bg-slate-200 rounded-3xl" />
+          <div className="space-y-4">
+            <div className="h-8 bg-slate-200 rounded w-3/4" />
+            <div className="h-6 bg-slate-200 rounded w-1/3" />
+            <div className="h-24 bg-slate-200 rounded" />
+            <div className="h-12 bg-slate-200 rounded" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (routeMatch.kind === 'product') {
+    return <ProductDetailClient slug={routeMatch.slug} />;
+  }
+
+  if (routeMatch.kind === 'category') {
+    return <CategoryShopClient categorySlug={routeMatch.slug} />;
+  }
+
   return (
     <div className="min-h-[60vh] flex items-center justify-center py-16 px-4">
       <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-100 shadow-sm text-center space-y-5">

@@ -94,6 +94,8 @@ export async function getProducts(options: GetProductsOptions = {}): Promise<{ p
 
       const allCatIds = [catData.id, ...(subCats?.map((s) => s.id) || [])];
       query = query.in('category_id', allCatIds);
+    } else {
+      return { products: [], totalCount: 0 };
     }
   }
 

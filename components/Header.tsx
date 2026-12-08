@@ -57,7 +57,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-xs">
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 py-3 md:py-4 flex items-center justify-between gap-3 md:gap-6">
+      <div className="max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-3 md:py-4 flex items-center justify-between gap-3 md:gap-6">
         {/* Mobile Hamburger Button */}
         <button
           type="button"
@@ -80,7 +80,7 @@ export default function Header() {
         </Link>
 
         {/* Global Smart Search Bar (Desktop with live Hinglish & product suggestions) */}
-        <div className="hidden md:flex flex-1 max-w-xl">
+        <div className="hidden md:flex flex-1 max-w-2xl">
           <SmartSearch />
         </div>
 
@@ -124,7 +124,7 @@ export default function Header() {
 
       {/* 4. Desktop Categories & Department Bar */}
       <div className="hidden lg:block bg-slate-50/80 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between text-xs font-semibold text-slate-700">
+        <div className="max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 flex items-center justify-between text-xs font-semibold text-slate-700">
           <div className="flex items-center gap-1">
             {/* All Categories Dropdown Trigger */}
             <div className="relative">

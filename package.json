@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/generate-sitemap.js && next build",
+    "build": "node -e \"require('fs').rmSync('.next/cache',{recursive:true,force:true})\" && node scripts/generate-sitemap.js && node node_modules/next/dist/bin/next build && node -e \"const fs=require('fs'),p=require('path');(function w(d){if(!fs.existsSync(d))return;for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())w(f);else if(e.name.endsWith('.exe'))fs.unlinkSync(f);}})('out');\"",
     "start": "next start",
     "lint": "next lint"
   },

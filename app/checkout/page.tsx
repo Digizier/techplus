@@ -23,6 +23,7 @@ import { useCart } from '@/lib/cart-context';
 import { useSettings } from '@/lib/settings-context';
 import { createOrder, validateCoupon } from '@/lib/db';
 import { OrderItem } from '@/lib/types';
+import { resolveImageUrl } from '@/lib/image-utils';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -627,8 +628,14 @@ export default function CheckoutPage() {
                 <div key={product.id} className="flex items-center gap-3 text-xs">
                   <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center shrink-0">
                     <img
-                      src={product.thumbnail_url || '/images/products/Polish_20201014_203208731-removebg-preview.png'}
+                      src={resolveImageUrl(product.thumbnail_url, { fallbackLocal: '/images/products/10mm-drill.webp' })}
                       alt={product.title}
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (!img.src.endsWith('/images/products/10mm-drill.webp')) {
+                          img.src = '/images/products/10mm-drill.webp';
+                        }
+                      }}
                       className="max-h-full max-w-full object-contain"
                     />
                   </div>

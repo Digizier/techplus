@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { getProductBySlug, getProducts } from '@/lib/db';
-import { resolveImageUrl } from '@/lib/image-utils';
+import { DEFAULT_PRODUCT_FALLBACK, resolveImageUrl, resolveProductGallery } from '@/lib/image-utils';
 import { useCart } from '@/lib/cart-context';
 import { useSettings } from '@/lib/settings-context';
 import ProductCard from '@/components/ProductCard';
@@ -39,31 +39,44 @@ export default function ProductDetailClient({
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [selectedImage, setSelectedImage] = useState<string>(
     initialProduct
-      ? resolveImageUrl(
-          initialProduct.thumbnail_url || (initialProduct.images && initialProduct.images[0]) || ''
-        )
+      ? resolveProductGallery(initialProduct.thumbnail_url, initialProduct.images)[0]
       : ''
   );
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(!initialProduct);
   const [isAdding, setIsAdding] = useState(false);
 
+  const FALLBACK_PRODUCT_IMG = DEFAULT_PRODUCT_FALLBACK;
+
   useEffect(() => {
-    async function loadData() {
-      let currentProd = product;
-      if (!currentProd) {
+    let cancelled = false;
+
+    async function loadData(isBackgroundRefresh = false) {
+      if (!initialProduct && !isBackgroundRefresh) {
         setLoading(true);
-        currentProd = await getProductBySlug(slug);
-        if (currentProd) {
-          setProduct(currentProd);
-          setSelectedImage(
-            resolveImageUrl(
-              currentProd.thumbnail_url || (currentProd.images && currentProd.images[0]) || ''
-            )
-          );
-        }
-        setLoading(false);
       }
+
+      // Always fetch latest product from Supabase so Admin image/price edits reflect immediately
+      // even when static HTML had stale build-time initialProduct
+      const freshProd = await getProductBySlug(slug);
+      if (cancelled) return;
+
+      const currentProd = freshProd || initialProduct || null;
+      if (freshProd) {
+        setProduct(freshProd);
+        const freshGallery = resolveProductGallery(freshProd.thumbnail_url, freshProd.images);
+        const freshPrimary = freshGallery[0];
+        setSelectedImage((prev) =>
+          prev && freshGallery.includes(prev) ? prev : freshPrimary
+        );
+        if (typeof document !== 'undefined') {
+          document.title = `${freshProd.title} | Techplus.pk`;
+        }
+      } else if (!initialProduct) {
+        setProduct(null);
+      }
+
+      setLoading(false);
 
       if (currentProd) {
         // Fetch related products from same category (reliably 4 items)
@@ -73,7 +86,7 @@ export default function ProductDetailClient({
             limit: 6,
             categoryId: currentProd.category_id,
           });
-          relatedList = relatedRes.products.filter((p) => p.id !== currentProd!.id);
+          relatedList = relatedRes.products.filter((p) => p.id !== currentProd.id);
         }
 
         // If fewer than 4 related items, backfill with top products
@@ -84,11 +97,20 @@ export default function ProductDetailClient({
           relatedList = [...relatedList, ...backfill];
         }
 
-        setRelatedProducts(relatedList.slice(0, 4));
+        if (!cancelled) {
+          setRelatedProducts(relatedList.slice(0, 4));
+        }
       }
     }
 
     loadData();
+
+    const handleProductUpdate = () => loadData(true);
+    window.addEventListener('tp_products_updated', handleProductUpdate);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('tp_products_updated', handleProductUpdate);
+    };
   }, [slug]);
 
   if (loading) {
@@ -131,13 +153,7 @@ export default function ProductDetailClient({
     ? Math.round(((product.regular_price! - product.price) / product.regular_price!) * 100)
     : 0;
 
-  const galleryImages = Array.from(
-    new Set(
-      [product.thumbnail_url, ...(product.images || [])]
-        .filter(Boolean)
-        .map((img) => resolveImageUrl(img))
-    )
-  );
+  const galleryImages = resolveProductGallery(product.thumbnail_url, product.images);
 
   const handleAddToCart = () => {
     setIsAdding(true);
@@ -181,12 +197,18 @@ export default function ProductDetailClient({
               </span>
             )}
             <img
-              src={selectedImage || '/images/products/Polish_20201014_203208731-removebg-preview.png'}
+              src={selectedImage || FALLBACK_PRODUCT_IMG}
               alt={`${product.title} - Techplus.pk Heavy Duty Copper Power Tools Pakistan`}
               width={600}
               height={600}
               style={{ aspectRatio: '1 / 1' }}
               decoding="async"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (!img.src.endsWith(FALLBACK_PRODUCT_IMG)) {
+                  img.src = FALLBACK_PRODUCT_IMG;
+                }
+              }}
               className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
             />
           </div>
@@ -212,6 +234,12 @@ export default function ProductDetailClient({
                     height={64}
                     style={{ aspectRatio: '1 / 1' }}
                     decoding="async"
+                    onError={(e) => {
+                      const thumb = e.currentTarget;
+                      if (!thumb.src.endsWith(FALLBACK_PRODUCT_IMG)) {
+                        thumb.src = FALLBACK_PRODUCT_IMG;
+                      }
+                    }}
                     className="w-full h-full object-contain"
                   />
                 </button>

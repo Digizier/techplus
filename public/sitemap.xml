@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://techplus.pk/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -121,12 +121,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://techplus.pk/shop/electrical</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://techplus.pk/shop/used-branded-tools</loc>
     <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -139,8 +133,20 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://techplus.pk/product/cordless-drill-18v-bnktop-russian-brand-10mm</loc>
+    <loc>https://techplus.pk/shop/electrical</loc>
     <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techplus.pk/shop/led-lights-and-led-bulb</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techplus.pk/shop/tranding-items</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -175,6 +181,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://techplus.pk/product/cordless-drill-18v-bnktop-russian-brand-10mm</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://techplus.pk/product/multi-function-plier</loc>
     <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -188,12 +200,6 @@
   </url>
   <url>
     <loc>https://techplus.pk/product/electric-drill-machine-drilling-machine-with-reverse-function-slow-fast-speed-electric-screw-driver-function-copper-copy</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://techplus.pk/product/pure-copper-winding-710w-electric-drill-machine-13mm-hammer-impact-drill-machine-two-way-rotation-screw-driver-drill-machine-screwdriver-drill</loc>
     <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -213,6 +219,30 @@
   <url>
     <loc>https://techplus.pk/product/10mm-electric-drill-conversion-angle-grinder-connecting-rod-for-cutting-disc-polishing-wheel-installation-adapter-accessories</loc>
     <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techplus.pk/product/21v-cordless-drill-driver-sarred-10mm-keyless-chuck-adjustable-torque</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techplus.pk/product/12v-cordless-drill-driver-sarred</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techplus.pk/product/pure-copper-winding-710w-electric-drill-machine-13mm-hammer-impact-drill-machine-two-way-rotation-screw-driver-drill-machine-screwdriver-drill</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techplus.pk/product/tankless-electric-water-heater-faucet-instant-water-heater</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -66,6 +66,7 @@ import {
   deleteServiceInquiry,
 } from '@/lib/db';
 import { compressAndUploadImage } from '@/lib/image-compressor';
+import { resolveImageUrl } from '@/lib/image-utils';
 import ConfirmModal from '@/components/ConfirmModal';
 
 export default function AdminPage() {
@@ -1243,8 +1244,18 @@ export default function AdminPage() {
                           <td className="p-4">
                             <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center overflow-hidden">
                               <img
-                                src={p.thumbnail_url || '/images/products/Polish_20201014_203208731-removebg-preview.png'}
+                                src={
+                                  p.thumbnail_url
+                                    ? resolveImageUrl(p.thumbnail_url)
+                                    : '/images/products/10mm-drill.webp'
+                                }
                                 alt=""
+                                onError={(e) => {
+                                  const img = e.currentTarget;
+                                  if (!img.src.endsWith('/images/products/10mm-drill.webp')) {
+                                    img.src = '/images/products/10mm-drill.webp';
+                                  }
+                                }}
                                 className="max-h-full max-w-full object-contain"
                               />
                             </div>

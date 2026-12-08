@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 import { ProductCardSkeleton } from '@/components/SkeletonLoader';
-import { getProducts } from '@/lib/db';
+import { getProducts, getCategoryBySlug, getCategories } from '@/lib/db';
 import { Product, Category } from '@/lib/types';
 import { getCategoryGuide } from '@/lib/category-content';
 import { useSettings } from '@/lib/settings-context';
@@ -42,32 +42,67 @@ export default function CategoryShopClient({
   const [totalCount, setTotalCount] = useState(initialTotalCount);
   const [categories, setCategories] = useState<Category[]>(initialCategories);
   const [currentCategory, setCurrentCategory] = useState<Category | null>(initialCategory);
-  const [loading, setLoading] = useState(false);
+  const [localFallbackProducts, setLocalFallbackProducts] = useState<Product[]>(fallbackProducts);
+  const [loading, setLoading] = useState(initialProducts.length === 0 && !initialCategory);
   const [currentPage, setCurrentPage] = useState(1);
   const [sortBy, setSortBy] = useState<'newest' | 'price_asc' | 'price_desc'>('newest');
 
-  // Load active category and filter updates on client navigation
+  // Always sync category metadata & products from Supabase on mount/change
+  // so Admin edits & newly added categories/products work live without rebuild
   useEffect(() => {
-    // Only re-fetch if user interacts (changes page or sort)
-    if (currentPage === 1 && sortBy === 'newest' && initialProducts.length > 0) {
-      return;
-    }
+    let cancelled = false;
+    const isDefaultInitialView =
+      currentPage === 1 && sortBy === 'newest' && initialProducts.length > 0;
 
-    async function loadData() {
-      setLoading(true);
-      const res = await getProducts({
-        page: currentPage,
-        limit: 8,
-        categorySlug,
-        sortBy,
-      });
+    async function loadData(silent = false) {
+      if (!silent) setLoading(true);
+
+      const [catData, allCats, res] = await Promise.all([
+        getCategoryBySlug(categorySlug),
+        categories.length === 0 ? getCategories() : Promise.resolve(categories),
+        getProducts({
+          page: currentPage,
+          limit: 8,
+          categorySlug,
+          sortBy,
+        }),
+      ]);
+
+      if (cancelled) return;
+
+      if (catData) {
+        // Attach matching subcategories from tree if present
+        const treeMatch = allCats.find((c) => c.id === catData.id);
+        setCurrentCategory(treeMatch ? { ...catData, subcategories: treeMatch.subcategories } : catData);
+        if (typeof document !== 'undefined') {
+          document.title = `${catData.name} | Techplus.pk`;
+        }
+      }
+      if (allCats.length > 0 && categories.length === 0) {
+        setCategories(allCats);
+      }
 
       setProducts(res.products);
       setTotalCount(res.totalCount);
+
+      if (res.products.length === 0 && localFallbackProducts.length === 0) {
+        const fbRes = await getProducts({ page: 1, limit: 4, sortBy: 'newest' });
+        if (!cancelled) setLocalFallbackProducts(fbRes.products);
+      }
+
       setLoading(false);
     }
 
-    loadData();
+    loadData(isDefaultInitialView);
+
+    const handleRefresh = () => loadData(true);
+    window.addEventListener('tp_products_updated', handleRefresh);
+    window.addEventListener('tp_categories_updated', handleRefresh);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('tp_products_updated', handleRefresh);
+      window.removeEventListener('tp_categories_updated', handleRefresh);
+    };
   }, [categorySlug, currentPage, sortBy]);
 
   const totalPages = Math.ceil(totalCount / 8);
@@ -222,13 +257,13 @@ export default function CategoryShopClient({
               </div>
             </div>
 
-            {fallbackProducts.length > 0 && (
+            {localFallbackProducts.length > 0 && (
               <div className="space-y-4 pt-4">
                 <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                   Popular Power Tools Available for Immediate Dispatch:
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6">
-                  {fallbackProducts.map((product) => (
+                  {localFallbackProducts.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
