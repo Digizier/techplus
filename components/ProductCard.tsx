@@ -62,18 +62,18 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="group bg-white rounded-xl sm:rounded-2xl border border-slate-100 hover:border-brand-300 shadow-2xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden relative h-full">
+    <div className="group bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 hover:border-brand-400 shadow-2xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden relative h-full">
       {/* Discount Badge */}
       {hasDiscount && (
-        <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 bg-red-600 text-white text-[9px] sm:text-[11px] font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-2xs tracking-tight">
+        <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 bg-red-600 text-white text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-full shadow-xs tracking-tight">
           SAVE {discountPercent}%
         </span>
       )}
 
-      {/* Product Image */}
+      {/* Product Image — wrapper enforces uniform box while img preserves natural aspect ratio */}
       <Link
         href={`/product/${product.slug}`}
-        className="relative w-full h-32 sm:h-40 md:h-48 bg-slate-50 flex items-center justify-center p-2.5 sm:p-3.5 md:p-4 overflow-hidden block shrink-0"
+        className="relative w-full aspect-square sm:aspect-[4/3] bg-slate-50 flex items-center justify-center p-2.5 sm:p-4 overflow-hidden shrink-0"
       >
         {!imageLoaded && (
           <div className="absolute inset-0 bg-slate-100 overflow-hidden">
@@ -84,9 +84,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           ref={imgRef}
           src={activeSrc}
           alt={`${product.title} - Techplus Pakistan Power Tools`}
-          width={300}
-          height={300}
-          style={{ aspectRatio: '1 / 1' }}
+          loading="lazy"
           decoding="async"
           onLoad={() => setImageLoaded(true)}
           onError={() => {
@@ -95,59 +93,59 @@ export default function ProductCard({ product }: ProductCardProps) {
             }
             setImageLoaded(true);
           }}
-          className="max-h-full max-w-full object-contain transform group-hover:scale-105 transition-transform duration-300 relative z-[1]"
+          className="max-h-full max-w-full w-auto h-auto object-contain transform group-hover:scale-105 transition-transform duration-300 relative z-[1]"
         />
       </Link>
 
       {/* Product Details */}
-      <div className="p-2.5 sm:p-3.5 md:p-4 flex flex-col flex-grow justify-between">
+      <div className="p-3 sm:p-4 flex flex-col flex-grow justify-between">
         <div>
-          <div className="flex items-center justify-between text-[10px] sm:text-xs text-slate-400 mb-1 font-medium">
-            <span className="truncate uppercase tracking-wider text-[9px] sm:text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-600 font-semibold max-w-[85px] sm:max-w-[110px]">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 mb-1.5 font-bold">
+            <span className="truncate uppercase tracking-wider text-[10px] sm:text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-extrabold max-w-[95px] sm:max-w-[125px]">
               {product.category?.name || 'Tools'}
             </span>
-            <span className="flex items-center gap-0.5 sm:gap-1 text-emerald-600 font-bold text-[9px] sm:text-[11px] shrink-0">
-              <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> In Stock
+            <span className="flex items-center gap-1 text-emerald-700 font-extrabold text-[10px] sm:text-xs shrink-0">
+              <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> In Stock
             </span>
           </div>
 
           <Link href={`/product/${product.slug}`} className="block">
-            <h3 className="font-bold text-slate-900 text-xs sm:text-sm line-clamp-2 group-hover:text-brand-600 transition-colors leading-tight h-8 sm:h-9">
+            <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm md:text-[15px] line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug min-h-[2.25rem] sm:min-h-[2.6rem]">
               {product.title}
             </h3>
           </Link>
         </div>
 
         {/* Pricing & CTA */}
-        <div className="pt-2 sm:pt-2.5 border-t border-slate-100 mt-2 sm:mt-2.5">
-          <div className="flex items-baseline gap-1.5 mb-2 sm:mb-2.5">
-            <span className="text-sm sm:text-base md:text-lg font-black text-slate-900 tracking-tight">
+        <div className="pt-2.5 sm:pt-3 border-t border-slate-100 mt-2.5 sm:mt-3">
+          <div className="flex items-baseline gap-1.5 mb-2.5">
+            <span className="text-base sm:text-lg md:text-xl font-black text-slate-950 tracking-tight">
               Rs. {product.price.toLocaleString()}
             </span>
             {hasDiscount && (
-              <span className="text-[10px] sm:text-xs text-slate-400 line-through">
+              <span className="text-xs sm:text-sm font-semibold text-slate-400 line-through">
                 Rs. {product.regular_price!.toLocaleString()}
               </span>
             )}
           </div>
 
           {/* Action Buttons: Add to Cart & Buy Now */}
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={handleAddToCart}
-              className="w-full flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg border border-slate-200 hover:border-slate-800 text-slate-800 hover:text-slate-900 font-bold text-[10px] sm:text-xs transition-colors bg-white hover:bg-slate-50"
+              className="w-full flex items-center justify-center gap-1 py-2 px-2 rounded-lg border-2 border-slate-200 hover:border-slate-900 text-slate-900 font-extrabold text-xs sm:text-[13px] transition-colors bg-white hover:bg-slate-50"
             >
-              <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>{isAdding ? 'Added!' : 'Cart'}</span>
             </button>
 
             <button
               type="button"
               onClick={handleBuyNow}
-              className="w-full flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-slate-950 font-black text-[10px] sm:text-xs shadow-2xs hover:shadow-xs transition-all"
+              className="w-full flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-slate-950 font-black text-xs sm:text-[13px] shadow-2xs hover:shadow-xs transition-all"
             >
-              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" />
+              <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
               <span>Buy Now</span>
             </button>
           </div>

@@ -71,12 +71,7 @@ const PRODUCT_TILES: TileItem[] = [
     img: '/images/products/26mm-rotary-tile.webp',
   },
   {
-    label: '10mm Copper Drills',
-    href: '/shop/drill-machines',
-    img: '/images/products/10mm-drill.webp',
-  },
-  {
-    label: 'Saw & Grinder Adapters',
+    label: 'Chainsaw & Saw Adapters',
     href: '/shop/tool-converters',
     img: '/images/products/saw-adapter.webp',
   },
@@ -86,36 +81,21 @@ const PRODUCT_TILES: TileItem[] = [
     img: '/images/products/car-polisher.webp',
   },
   {
-    label: 'Electrician Pliers',
+    label: 'Pliers & Miter Cutters',
     href: '/shop/pliers-cutters',
     img: '/images/products/plier-1000671311.webp',
   },
-  {
-    label: 'Miter Shear Cutters',
-    href: '/shop/pipe-miter-shears',
-    img: '/images/products/miter-shear-tile.webp',
-  },
-  {
-    label: 'Used Branded Tools',
-    href: '/shop/used-branded-tools',
-    img: '/images/products/used-branded-tile.webp',
-  },
-  {
-    label: 'Electrical & Trending',
-    href: '/shop/tranding-items',
-    img: '/images/products/electrical-trending-tile.webp',
-  },
 ];
 
-// 10 Services from client sticker (distinct WebP photos, clickable labels)
+// 6 Core Services (clean, large clickable cards)
 const SERVICE_TILES: TileItem[] = [
   {
-    label: 'Solar System',
+    label: 'Solar System EPC',
     href: '/services#service-solar',
     img: '/images/services/solar-installation.webp',
   },
   {
-    label: 'Electrician',
+    label: 'Licensed Electrician',
     href: '/services#service-electrical',
     img: '/images/services/electrical-services.webp',
   },
@@ -125,99 +105,53 @@ const SERVICE_TILES: TileItem[] = [
     img: '/images/services/air-conditioning.webp',
   },
   {
-    label: 'Plumbing',
+    label: 'Plumbing & Core Cutting',
     href: '/services#service-plumbing',
-    img: '/images/services/plumbing.webp',
+    img: '/images/services/plumbing-core-cutting.webp',
   },
   {
-    label: 'CCTV',
+    label: 'CCTV & Biometric',
     href: '/services#service-cctv',
-    img: '/images/services/cctv.webp',
+    img: '/images/services/cctv-biometric.webp',
   },
   {
-    label: 'Networking',
+    label: 'PABX & Fire Alarm',
     href: '/services#service-networking',
-    img: '/images/services/networking.webp',
-  },
-  {
-    label: 'Biometric',
-    href: '/services#service-cctv',
-    img: '/images/services/biometric.webp',
-  },
-  {
-    label: 'Core Cutting',
-    href: '/services#service-plumbing',
-    img: '/images/services/core-cutting.webp',
-  },
-  {
-    label: 'PABX',
-    href: '/services#service-networking',
-    img: '/images/services/pabx.webp',
-  },
-  {
-    label: 'Fire Alarm System',
-    href: '/services#service-firealarm',
-    img: '/images/services/fire-alarm-system.webp',
+    img: '/images/services/pabx-networking.webp',
   },
 ];
 
-// 11 Repair Items from WE REPAIR sticker — clickable directly into booking form
+// 6 Repair Categories — clickable directly into booking form
 const REPAIR_TILES: TileItem[] = [
   {
     label: 'Home Appliances Repair',
     href: '/services#repair-services',
     img: '/images/repairs/home-appliances.webp',
-    spanWide: true,
   },
   {
-    label: 'AC Repair',
+    label: 'AC & Fridge Repair',
     href: `/services?repair=${encodeURIComponent('Repair: Air Conditioner (Inverter/Split)')}#book-service`,
     img: '/images/repairs/ac-repair.webp',
   },
   {
-    label: 'Cloth Iron Repair',
-    href: `/services?repair=${encodeURIComponent('Repair: Cloth Iron (Electric & Steam)')}#book-service`,
-    img: '/images/repairs/cloth-iron.webp',
-  },
-  {
-    label: 'Fridge Repair',
-    href: `/services?repair=${encodeURIComponent('Repair: Refrigerator & Deep Freezer')}#book-service`,
-    img: '/images/repairs/fridge.webp',
-  },
-  {
-    label: 'Cooler Repair',
-    href: `/services?repair=${encodeURIComponent('Repair: Ceiling & Pedestal Fan')}#book-service`,
-    img: '/images/repairs/cooler.webp',
-  },
-  {
-    label: 'Fan Repair',
-    href: `/services?repair=${encodeURIComponent('Repair: Ceiling & Pedestal Fan')}#book-service`,
-    img: '/images/repairs/fan.webp',
-  },
-  {
-    label: 'Washing Machine Repair',
+    label: 'Washing Machine & Dryer',
     href: `/services?repair=${encodeURIComponent('Repair: Automatic Washing Machine')}#book-service`,
     img: '/images/repairs/washing-machine.webp',
   },
   {
-    label: 'Dryer Repair',
-    href: `/services?repair=${encodeURIComponent('Repair: Clothes Dryer / Spinner')}#book-service`,
-    img: '/images/repairs/dryer.webp',
-  },
-  {
-    label: 'Oven Repair',
+    label: 'Microwave & Geyser',
     href: `/services?repair=${encodeURIComponent('Repair: Microwave Oven')}#book-service`,
     img: '/images/repairs/oven.webp',
   },
   {
-    label: 'Geyser Repair',
-    href: `/services?repair=${encodeURIComponent('Repair: Gas & Electric Geyser')}#book-service`,
-    img: '/images/repairs/geyser.webp',
+    label: 'Fan & Air Cooler',
+    href: `/services?repair=${encodeURIComponent('Repair: Ceiling & Pedestal Fan')}#book-service`,
+    img: '/images/repairs/cooler.webp',
   },
   {
-    label: 'Vacuum Repair',
-    href: `/services?repair=${encodeURIComponent('Repair: Vacuum Cleaner')}#book-service`,
-    img: '/images/repairs/vacuum.webp',
+    label: 'Cloth Iron & Vacuum',
+    href: `/services?repair=${encodeURIComponent('Repair: Cloth Iron (Electric & Steam)')}#book-service`,
+    img: '/images/repairs/cloth-iron.webp',
   },
 ];
 
@@ -293,12 +227,12 @@ export default function HeroBanner() {
       onTouchEnd={() => setIsPaused(false)}
       className="relative w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-lg my-2 md:my-4 bg-slate-950 border border-slate-800/90 group"
     >
-      {/* SLIDE 1: OUR PRODUCTS — Clickable Picture Grid with Text Overlay */}
+      {/* SLIDE 1: OUR PRODUCTS — 6 Large Clickable Picture Cards */}
       {slideType === 'products' && (
-        <div className="relative w-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-3.5 sm:px-10 sm:py-5 md:px-12 md:py-6">
+        <div className="relative w-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-3.5 sm:px-8 sm:py-5 md:px-10 md:py-6">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3 md:mb-4">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-brand-500 text-slate-950 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-500 text-slate-950 rounded-lg text-xs font-black uppercase tracking-wider">
                 <Package className="w-3.5 h-3.5" />
                 <span>Our Products</span>
               </span>
@@ -309,34 +243,36 @@ export default function HeroBanner() {
 
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-brand-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white/10 hover:bg-brand-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-xs font-extrabold transition-colors"
             >
               <span>Explore All Products</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
             {PRODUCT_TILES.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="group/tile relative h-24 sm:h-28 md:h-32 rounded-xl md:rounded-2xl overflow-hidden bg-white border border-slate-700/80 hover:border-brand-400 shadow-sm hover:shadow-md transition-all block"
+                className="group/tile flex flex-col justify-between rounded-xl md:rounded-2xl overflow-hidden bg-white border border-slate-700/80 hover:border-brand-400 shadow-sm hover:shadow-md transition-all"
               >
-                <img
-                  src={item.img}
-                  alt={item.label}
-                  loading="eager"
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    if (!img.src.endsWith(FALLBACK_PRODUCT_THUMB)) {
-                      img.src = FALLBACK_PRODUCT_THUMB;
-                    }
-                  }}
-                  className="w-full h-full object-contain p-2 pb-7 transition-transform duration-300 group-hover/tile:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent pt-4 pb-1.5 px-2 text-center">
-                  <span className="text-[11px] sm:text-xs font-black text-white group-hover/tile:text-brand-400 transition-colors line-clamp-1 drop-shadow-xs">
+                <div className="h-28 sm:h-32 md:h-36 w-full bg-white flex items-center justify-center p-2.5 overflow-hidden">
+                  <img
+                    src={item.img}
+                    alt={item.label}
+                    loading="eager"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (!img.src.endsWith(FALLBACK_PRODUCT_THUMB)) {
+                        img.src = FALLBACK_PRODUCT_THUMB;
+                      }
+                    }}
+                    className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover/tile:scale-105"
+                  />
+                </div>
+                <div className="bg-slate-950 px-2.5 py-2 text-center border-t border-slate-800">
+                  <span className="text-xs sm:text-[13px] font-black text-white group-hover/tile:text-brand-400 transition-colors line-clamp-1">
                     {item.label}
                   </span>
                 </div>
@@ -346,12 +282,12 @@ export default function HeroBanner() {
         </div>
       )}
 
-      {/* SLIDE 2: OUR SERVICES — 10 Clickable Picture Cards (No Center Filler) */}
+      {/* SLIDE 2: OUR SERVICES — 6 Large Clickable Picture Cards */}
       {slideType === 'services' && (
-        <div className="relative w-full bg-gradient-to-br from-slate-950 via-emerald-950/40 to-slate-950 text-white p-3.5 sm:px-10 sm:py-5 md:px-12 md:py-6">
+        <div className="relative w-full bg-gradient-to-br from-slate-950 via-emerald-950/40 to-slate-950 text-white p-3.5 sm:px-8 sm:py-5 md:px-10 md:py-6">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3 md:mb-4">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500 text-slate-950 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500 text-slate-950 rounded-lg text-xs font-black uppercase tracking-wider">
                 <Zap className="w-3.5 h-3.5 fill-current" />
                 <span>Our Services</span>
               </span>
@@ -362,29 +298,30 @@ export default function HeroBanner() {
 
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-emerald-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white/10 hover:bg-emerald-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-xs font-extrabold transition-colors"
             >
               <span>All Services</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
             {SERVICE_TILES.map((srv) => (
               <Link
                 key={srv.label}
                 href={srv.href}
-                className="group/tile relative h-24 sm:h-28 md:h-32 rounded-xl md:rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/90 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all block"
+                className="group/tile flex flex-col justify-between rounded-xl md:rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/90 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all"
               >
-                <img
-                  src={srv.img}
-                  alt={srv.label}
-                  loading="eager"
-                  className={`w-full h-full object-cover ${srv.imgClass || 'object-center'} transition-transform duration-500 group-hover/tile:scale-105`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-2 text-center">
-                  <span className="inline-block px-2 py-0.5 rounded-md bg-slate-950/70 text-[11px] sm:text-xs md:text-[13px] font-black text-white group-hover/tile:text-brand-400 transition-colors drop-shadow-sm">
+                <div className="w-full aspect-[16/10] bg-slate-950 overflow-hidden">
+                  <img
+                    src={srv.img}
+                    alt={srv.label}
+                    loading="eager"
+                    className={`w-full h-full object-cover ${srv.imgClass || 'object-center'} transition-transform duration-500 group-hover/tile:scale-105`}
+                  />
+                </div>
+                <div className="bg-slate-950 px-2.5 py-2 text-center border-t border-slate-800">
+                  <span className="text-xs sm:text-[13px] font-black text-white group-hover/tile:text-emerald-400 transition-colors line-clamp-1">
                     {srv.label}
                   </span>
                 </div>
@@ -394,12 +331,12 @@ export default function HeroBanner() {
         </div>
       )}
 
-      {/* SLIDE 3: OUR REPAIR SERVICES — 11 Clickable Appliance Repair Picture Cards */}
+      {/* SLIDE 3: OUR REPAIR SERVICES — 6 Large Clickable Appliance Repair Cards */}
       {slideType === 'repair' && (
-        <div className="relative w-full bg-gradient-to-br from-slate-950 via-amber-950/30 to-slate-950 text-white p-3.5 sm:px-10 sm:py-5 md:px-12 md:py-6">
+        <div className="relative w-full bg-gradient-to-br from-slate-950 via-amber-950/30 to-slate-950 text-white p-3.5 sm:px-8 sm:py-5 md:px-10 md:py-6">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3 md:mb-4">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-brand-500 text-slate-950 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-500 text-slate-950 rounded-lg text-xs font-black uppercase tracking-wider">
                 <Wrench className="w-3.5 h-3.5" />
                 <span>We Repair</span>
               </span>
@@ -410,31 +347,30 @@ export default function HeroBanner() {
 
             <Link
               href="/services#repair-services"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-brand-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white/10 hover:bg-brand-500 hover:text-slate-950 text-white border border-white/15 rounded-lg text-xs font-extrabold transition-colors"
             >
               <span>All Repair Services</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5 md:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
             {REPAIR_TILES.map((rep) => (
               <Link
                 key={rep.label}
                 href={rep.href}
-                className={`group/tile relative h-24 sm:h-28 md:h-32 rounded-xl md:rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/90 hover:border-brand-400 shadow-sm hover:shadow-md transition-all block ${
-                  rep.spanWide ? 'col-span-2' : ''
-                }`}
+                className="group/tile flex flex-col justify-between rounded-xl md:rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/90 hover:border-brand-400 shadow-sm hover:shadow-md transition-all"
               >
-                <img
-                  src={rep.img}
-                  alt={rep.label}
-                  loading="eager"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover/tile:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-1.5 sm:p-2 text-center">
-                  <span className="inline-block px-2 py-0.5 rounded-md bg-slate-950/75 text-[11px] sm:text-xs font-black text-white group-hover/tile:text-brand-400 transition-colors drop-shadow-sm leading-tight">
+                <div className="w-full aspect-[16/10] bg-slate-950 overflow-hidden">
+                  <img
+                    src={rep.img}
+                    alt={rep.label}
+                    loading="eager"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover/tile:scale-105"
+                  />
+                </div>
+                <div className="bg-slate-950 px-2.5 py-2 text-center border-t border-slate-800">
+                  <span className="text-xs sm:text-[13px] font-black text-white group-hover/tile:text-brand-400 transition-colors line-clamp-1">
                     {rep.label}
                   </span>
                 </div>

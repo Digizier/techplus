@@ -199,9 +199,6 @@ export default function ProductDetailClient({
             <img
               src={selectedImage || FALLBACK_PRODUCT_IMG}
               alt={`${product.title} - Techplus.pk Heavy Duty Copper Power Tools Pakistan`}
-              width={600}
-              height={600}
-              style={{ aspectRatio: '1 / 1' }}
               decoding="async"
               onError={(e) => {
                 const img = e.currentTarget;
@@ -209,7 +206,7 @@ export default function ProductDetailClient({
                   img.src = FALLBACK_PRODUCT_IMG;
                 }
               }}
-              className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
+              className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 hover:scale-105"
             />
           </div>
 

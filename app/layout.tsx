@@ -10,6 +10,18 @@ export const metadata: Metadata = {
   title: 'Techplus.pk | Heavy Duty Power Tools & Converters PK',
   description:
     'Buy 100% copper power tools, drill-to-chainsaw converters, cordless kits and expert AC repair in Islamabad and Pakistan. Cash on delivery nationwide.',
+  keywords: [
+    'power tools pakistan',
+    'drill machine pure copper',
+    'chainsaw converter kit',
+    'cordless drill 21v',
+    'licensed electrician islamabad',
+    'solar installation iesco net metering',
+    'ac chemical jet wash rawalpindi',
+    'home appliance repair islamabad',
+    'cash on delivery open parcel',
+    'techplus.pk',
+  ],
   icons: {
     icon: [
       { url: '/favicon.png', type: 'image/png' },
@@ -247,40 +259,29 @@ export default function RootLayout({
           }}
         />
 
-        {/* Google Tag Manager (Non-blocking afterInteractive strategy) */}
-        <Script
-          id="google-tag-manager"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N57RCG2X');`,
-          }}
-        />
-
-        {/* Google Analytics 4 (GA4: G-L1VZ2V0VS2) */}
-        <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-L1VZ2V0VS2"
-        />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
+        {/* Google Tag Manager (GTM-5X7JP4NH) */}
+        <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 gtag('js', new Date());
 gtag('config', 'G-L1VZ2V0VS2', { page_path: window.location.pathname });`,
           }}
+        />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5X7JP4NH" />
+
+        {/* Google Analytics 4 fallback (GA4: G-L1VZ2V0VS2, deferred until browser idle) */}
+        <Script
+          strategy="lazyOnload"
+          src="https://www.googletagmanager.com/gtag/js?id=G-L1VZ2V0VS2"
         />
       </head>
       <body>
         {/* Google Tag Manager (noscript fallback) */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-N57RCG2X"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-5X7JP4NH"
             height="0"
             width="0"
             style={{ display: 'none', visibility: 'hidden' }}

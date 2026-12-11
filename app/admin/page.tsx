@@ -840,8 +840,10 @@ export default function AdminPage() {
           <div className="p-6 border-b border-slate-800/80 flex items-center justify-between">
             <Link href="/admin" className="flex items-center gap-2">
               <img
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="Techplus"
+                width={200}
+                height={154}
                 className="h-8 w-auto brightness-125"
               />
               <span className="text-[10px] font-black uppercase tracking-widest bg-brand-500 text-slate-950 px-2 py-0.5 rounded">

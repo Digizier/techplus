@@ -61,10 +61,10 @@ export default function Footer() {
         <div className="lg:col-span-2 space-y-3 md:space-y-4">
           <Link href="/" className="inline-block">
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Techplus.pk - Heavy Duty Power Tools, Chainsaw Converters & Repair Services Pakistan"
-              width={160}
-              height={48}
+              width={200}
+              height={154}
               className="h-10 md:h-12 w-auto object-contain brightness-110"
             />
           </Link>

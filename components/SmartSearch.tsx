@@ -44,6 +44,8 @@ interface SmartSearchProps {
   onNavigate?: () => void;
 }
 
+const searchResultCache = new Map<string, Product[]>();
+
 export default function SmartSearch({ isMobile = false, onNavigate }: SmartSearchProps) {
   const router = useRouter();
   const [query, setQuery] = useState('');
@@ -63,21 +65,29 @@ export default function SmartSearch({ isMobile = false, onNavigate }: SmartSearc
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Debounced search query
+  // Debounced search query with local cache to prevent excessive Supabase requests
   useEffect(() => {
-    if (!query || query.trim().length < 2) {
+    const trimmed = query.trim().toLowerCase();
+    if (!trimmed || trimmed.length < 2) {
       setResults([]);
       setIsOpen(false);
       return;
     }
 
+    const cached = searchResultCache.get(trimmed);
+    if (cached) {
+      setResults(cached);
+      setIsOpen(true);
+      return;
+    }
+
     const timer = setTimeout(async () => {
       setLoading(true);
-      const expandedTerms = expandSearchTerms(query);
+      const expandedTerms = expandSearchTerms(trimmed);
 
-      // Build Supabase OR filter for expanded terms
+      // Build Supabase OR filter for expanded terms (title & slug only for speed)
       const orClauses = expandedTerms
-        .map((t) => `title.ilike.%${t}%,description.ilike.%${t}%,slug.ilike.%${t}%`)
+        .map((t) => `title.ilike.%${t}%,slug.ilike.%${t}%`)
         .join(',');
 
       const { data } = await supabase
@@ -87,10 +97,12 @@ export default function SmartSearch({ isMobile = false, onNavigate }: SmartSearc
         .or(orClauses)
         .limit(6);
 
-      setResults((data as Product[]) || []);
+      const list = (data as Product[]) || [];
+      searchResultCache.set(trimmed, list);
+      setResults(list);
       setIsOpen(true);
       setLoading(false);
-    }, 200);
+    }, 350);
 
     return () => clearTimeout(timer);
   }, [query]);
@@ -198,7 +210,7 @@ export default function SmartSearch({ isMobile = false, onNavigate }: SmartSearc
                             img.src = '/images/products/10mm-drill.webp';
                           }
                         }}
-                        className="max-h-full max-w-full object-contain"
+                        className="max-h-full max-w-full w-auto h-auto object-contain"
                       />
                     </div>
                     <div className="flex-1 min-w-0 text-left">

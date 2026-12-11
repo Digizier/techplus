@@ -8,9 +8,9 @@ import { supabase } from './supabase';
 export async function compressAndUploadImage(
   file: File,
   bucket: 'product-images' | 'banners' | 'site-assets' = 'product-images',
-  maxWidth: number = 1200,
-  maxHeight: number = 1200,
-  quality: number = 0.82
+  maxWidth: number = 800,
+  maxHeight: number = 800,
+  quality: number = 0.78
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     // 1. Read the user's uploaded file as an Image

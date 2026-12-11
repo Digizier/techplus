@@ -2,31 +2,104 @@ import { supabase } from './supabase';
 import { Product, Category, Banner, Order, Coupon, SiteSettings, ServiceInquiry } from './types';
 
 // Lean column projections for optimal Supabase egress and sub-millisecond query latency
-const PRODUCT_LIST_COLUMNS = 'id, title, slug, sku, price, regular_price, stock, thumbnail_url, images, short_description, description, category_id, is_featured, is_active, created_at';
+const PRODUCT_LIST_COLUMNS_PUBLIC = 'id, title, slug, sku, price, regular_price, stock, thumbnail_url, images, category_id, is_featured, is_active, created_at';
+const PRODUCT_LIST_COLUMNS_ADMIN = 'id, title, slug, sku, price, regular_price, stock, thumbnail_url, images, short_description, description, category_id, is_featured, is_active, created_at';
 const PRODUCT_DETAIL_COLUMNS = 'id, title, slug, sku, price, regular_price, stock, thumbnail_url, images, short_description, description, category_id, is_featured, is_active, created_at';
 
 // -------------------------------------------------------------
-// REALTIME SUBSCRIPTION BUS (Multi-Device & Cross-Tab Sync)
+// CLIENT-SIDE TTL CACHE & IN-FLIGHT DEDUPLICATION
+// Prevents duplicate Supabase queries & protects free-tier limits
 // -------------------------------------------------------------
-if (typeof window !== 'undefined') {
-  const channel = supabase
-    .channel('storefront_realtime')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => {
-      window.dispatchEvent(new Event('tp_products_updated'));
+const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const CACHE_PREFIX = 'tp_cache_v1_';
+const memoryCache = new Map<string, { ts: number; data: unknown }>();
+const inflightRequests = new Map<string, Promise<unknown>>();
+
+function getCached<T>(key: string): T | null {
+  const now = Date.now();
+  const mem = memoryCache.get(key);
+  if (mem && now - mem.ts < CACHE_TTL_MS) {
+    return mem.data as T;
+  }
+
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = window.sessionStorage.getItem(CACHE_PREFIX + key);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { ts: number; data: T };
+        if (now - parsed.ts < CACHE_TTL_MS) {
+          memoryCache.set(key, parsed);
+          return parsed.data;
+        }
+        window.sessionStorage.removeItem(CACHE_PREFIX + key);
+      }
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }
+  return null;
+}
+
+function setCached<T>(key: string, data: T): void {
+  const entry = { ts: Date.now(), data };
+  memoryCache.set(key, entry);
+  if (typeof window !== 'undefined') {
+    try {
+      window.sessionStorage.setItem(CACHE_PREFIX + key, JSON.stringify(entry));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+}
+
+function invalidateCache(prefix?: string): void {
+  for (const key of Array.from(memoryCache.keys())) {
+    if (!prefix || key.startsWith(prefix)) {
+      memoryCache.delete(key);
+    }
+  }
+  if (typeof window !== 'undefined') {
+    try {
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < window.sessionStorage.length; i++) {
+        const k = window.sessionStorage.key(i);
+        if (k && k.startsWith(CACHE_PREFIX + (prefix || ''))) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => window.sessionStorage.removeItem(k));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+}
+
+async function cachedQuery<T>(key: string, fetcher: () => Promise<T>, skipCache: boolean = false): Promise<T> {
+  if (!skipCache) {
+    const hit = getCached<T>(key);
+    if (hit !== null) return hit;
+
+    const existing = inflightRequests.get(key);
+    if (existing) return existing as Promise<T>;
+  }
+
+  const promise = fetcher()
+    .then((result) => {
+      if (!skipCache) {
+        setCached(key, result);
+      }
+      inflightRequests.delete(key);
+      return result;
     })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'categories' }, () => {
-      window.dispatchEvent(new Event('tp_categories_updated'));
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'banners' }, () => {
-      window.dispatchEvent(new Event('tp_banners_updated'));
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {
-      window.dispatchEvent(new Event('tp_orders_updated'));
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => {
-      window.dispatchEvent(new Event('tp_settings_updated'));
-    })
-    .subscribe();
+    .catch((err) => {
+      inflightRequests.delete(key);
+      throw err;
+    });
+
+  if (!skipCache) {
+    inflightRequests.set(key, promise);
+  }
+  return promise;
 }
 
 // -------------------------------------------------------------
@@ -56,101 +129,112 @@ export async function getProducts(options: GetProductsOptions = {}): Promise<{ p
     includeInactive = false
   } = options;
 
-  let query = supabase
-    .from('products')
-    .select(PRODUCT_LIST_COLUMNS, { count: 'exact' });
+  const cacheKey = `products:${JSON.stringify({ page, limit, categoryId, categorySlug, featuredOnly, searchQuery: searchQuery?.trim() || '', sortBy })}`;
 
-  if (!includeInactive) {
-    query = query.eq('is_active', true);
-  }
+  return cachedQuery(
+    cacheKey,
+    async () => {
+      let query = supabase
+        .from('products')
+        .select(includeInactive ? PRODUCT_LIST_COLUMNS_ADMIN : PRODUCT_LIST_COLUMNS_PUBLIC, { count: 'exact' });
 
-  if (featuredOnly) {
-    query = query.eq('is_featured', true);
-  }
+      if (!includeInactive) {
+        query = query.eq('is_active', true);
+      }
 
-  if (categoryId) {
-    // Also include subcategory IDs if categoryId is a parent category
-    const { data: subCats } = await supabase
-      .from('categories')
-      .select('id')
-      .eq('parent_id', categoryId);
+      if (featuredOnly) {
+        query = query.eq('is_featured', true);
+      }
 
-    const allCatIds = [categoryId, ...(subCats?.map((s) => s.id) || [])];
-    query = query.in('category_id', allCatIds);
-  } else if (categorySlug) {
-    // Resolve category id or subcategories
-    const { data: catData } = await supabase
-      .from('categories')
-      .select('id')
-      .eq('slug', categorySlug)
-      .maybeSingle();
+      if (categoryId) {
+        // Resolve subcategory IDs from cached category tree (0 extra DB calls on storefront)
+        const cats = await getCategories(includeInactive);
+        const parentMatch = cats.find((c) => c.id === categoryId);
+        const subIds = parentMatch?.subcategories?.map((s) => s.id) || [];
+        query = query.in('category_id', [categoryId, ...subIds]);
+      } else if (categorySlug) {
+        // Resolve category & subcategories from cached category tree (saves 2 sequential DB roundtrips)
+        const cats = await getCategories(includeInactive);
+        let targetId: string | null = null;
+        let subIds: string[] = [];
 
-    if (catData) {
-      // Also get any subcategory ids
-      const { data: subCats } = await supabase
-        .from('categories')
-        .select('id')
-        .eq('parent_id', catData.id);
+        for (const cat of cats) {
+          if (cat.slug === categorySlug) {
+            targetId = cat.id;
+            subIds = cat.subcategories?.map((s) => s.id) || [];
+            break;
+          }
+          const subMatch = cat.subcategories?.find((s) => s.slug === categorySlug);
+          if (subMatch) {
+            targetId = subMatch.id;
+            break;
+          }
+        }
 
-      const allCatIds = [catData.id, ...(subCats?.map((s) => s.id) || [])];
-      query = query.in('category_id', allCatIds);
-    } else {
-      return { products: [], totalCount: 0 };
-    }
-  }
+        if (targetId) {
+          query = query.in('category_id', [targetId, ...subIds]);
+        } else {
+          return { products: [], totalCount: 0 };
+        }
+      }
 
-  if (searchQuery && searchQuery.trim() !== '') {
-    query = query.ilike('title', `%${searchQuery.trim()}%`);
-  }
+      if (searchQuery && searchQuery.trim() !== '') {
+        query = query.ilike('title', `%${searchQuery.trim()}%`);
+      }
 
-  // Sorting
-  switch (sortBy) {
-    case 'price_asc':
-      query = query.order('price', { ascending: true });
-      break;
-    case 'price_desc':
-      query = query.order('price', { ascending: false });
-      break;
-    case 'title':
-      query = query.order('title', { ascending: true });
-      break;
-    case 'newest':
-    default:
-      query = query.order('created_at', { ascending: false });
-      break;
-  }
+      // Sorting
+      switch (sortBy) {
+        case 'price_asc':
+          query = query.order('price', { ascending: true });
+          break;
+        case 'price_desc':
+          query = query.order('price', { ascending: false });
+          break;
+        case 'title':
+          query = query.order('title', { ascending: true });
+          break;
+        case 'newest':
+        default:
+          query = query.order('created_at', { ascending: false });
+          break;
+      }
 
-  // Strict pagination range (8 products per page)
-  const from = (page - 1) * limit;
-  const to = from + limit - 1;
-  query = query.range(from, to);
+      // Strict pagination range (8 products per page)
+      const from = (page - 1) * limit;
+      const to = from + limit - 1;
+      query = query.range(from, to);
 
-  const { data, count, error } = await query;
+      const { data, count, error } = await query;
 
-  if (error) {
-    console.error('Error fetching products:', error.message);
-    return { products: [], totalCount: 0 };
-  }
+      if (error) {
+        console.error('Error fetching products:', error.message);
+        return { products: [], totalCount: 0 };
+      }
 
-  return {
-    products: (data as Product[]) || [],
-    totalCount: count || 0,
-  };
+      return {
+        products: (data as unknown as Product[]) || [],
+        totalCount: count || 0,
+      };
+    },
+    includeInactive
+  );
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  const { data, error } = await supabase
-    .from('products')
-    .select(PRODUCT_DETAIL_COLUMNS)
-    .eq('slug', slug)
-    .maybeSingle();
+  return cachedQuery(`product:${slug}`, async () => {
+    const { data, error } = await supabase
+      .from('products')
+      .select(PRODUCT_DETAIL_COLUMNS)
+      .eq('slug', slug)
+      .maybeSingle();
 
-  if (error || !data) {
-    console.warn(`Product not found for slug: ${slug}`, error?.message);
-    return null;
-  }
+    if (error || !data) {
+      console.warn(`Product not found for slug: ${slug}`, error?.message);
+      return null;
+    }
 
-  return data as Product;
+    return data as Product;
+  });
 }
 
 export async function getAllProductSlugs(): Promise<string[]> {
@@ -175,6 +259,8 @@ export async function createProduct(payload: Partial<Product>): Promise<Product 
     throw new Error(error.message);
   }
 
+  invalidateCache('products:');
+  invalidateCache('product:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_products_updated'));
   }
@@ -195,6 +281,8 @@ export async function updateProduct(id: string, payload: Partial<Product>): Prom
     throw new Error(error.message);
   }
 
+  invalidateCache('products:');
+  invalidateCache('product:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_products_updated'));
   }
@@ -213,6 +301,8 @@ export async function deleteProduct(id: string): Promise<boolean> {
     throw new Error(error.message);
   }
 
+  invalidateCache('products:');
+  invalidateCache('product:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_products_updated'));
   }
@@ -225,32 +315,38 @@ export async function deleteProduct(id: string): Promise<boolean> {
 // -------------------------------------------------------------
 
 export async function getCategories(includeInactive: boolean = false): Promise<Category[]> {
-  let query = supabase
-    .from('categories')
-    .select('id, name, slug, parent_id, image_url, description, display_order, is_active, show_on_home')
-    .order('display_order', { ascending: true });
+  return cachedQuery(
+    'categories:active',
+    async () => {
+      let query = supabase
+        .from('categories')
+        .select('id, name, slug, parent_id, image_url, description, display_order, is_active, show_on_home')
+        .order('display_order', { ascending: true });
 
-  if (!includeInactive) {
-    query = query.eq('is_active', true);
-  }
+      if (!includeInactive) {
+        query = query.eq('is_active', true);
+      }
 
-  const { data, error } = await query;
+      const { data, error } = await query;
 
-  if (error) {
-    console.error('Error fetching categories:', error.message);
-    return [];
-  }
+      if (error) {
+        console.error('Error fetching categories:', error.message);
+        return [];
+      }
 
-  // Build tree: parent categories with nested subcategories
-  const allCats = (data as Category[]) || [];
-  const parents = allCats.filter((c) => !c.parent_id);
-  const subCats = allCats.filter((c) => c.parent_id);
+      // Build tree: parent categories with nested subcategories
+      const allCats = (data as Category[]) || [];
+      const parents = allCats.filter((c) => !c.parent_id);
+      const subCats = allCats.filter((c) => c.parent_id);
 
-  parents.forEach((parent) => {
-    parent.subcategories = subCats.filter((sub) => sub.parent_id === parent.id);
-  });
+      parents.forEach((parent) => {
+        parent.subcategories = subCats.filter((sub) => sub.parent_id === parent.id);
+      });
 
-  return parents;
+      return parents;
+    },
+    includeInactive
+  );
 }
 
 export async function getAllCategorySlugs(): Promise<string[]> {
@@ -264,6 +360,13 @@ export async function getAllCategorySlugs(): Promise<string[]> {
 }
 
 export async function getCategoryBySlug(slug: string): Promise<Category | null> {
+  const cats = await getCategories();
+  for (const cat of cats) {
+    if (cat.slug === slug) return cat;
+    const subMatch = cat.subcategories?.find((s) => s.slug === slug);
+    if (subMatch) return subMatch;
+  }
+
   const { data, error } = await supabase
     .from('categories')
     .select('id, name, slug, parent_id, image_url, description, display_order, is_active, show_on_home')
@@ -323,6 +426,8 @@ export async function createCategory(payload: Partial<Category>): Promise<Catego
 
   if (error) throw new Error(error.message);
 
+  invalidateCache('categories:');
+  invalidateCache('products:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_categories_updated'));
   }
@@ -345,6 +450,8 @@ export async function updateCategory(id: string, payload: Partial<Category>): Pr
 
   if (error) throw new Error(error.message);
 
+  invalidateCache('categories:');
+  invalidateCache('products:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_categories_updated'));
   }
@@ -360,6 +467,8 @@ export async function deleteCategory(id: string): Promise<boolean> {
 
   if (error) throw new Error(error.message);
 
+  invalidateCache('categories:');
+  invalidateCache('products:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_categories_updated'));
   }
@@ -372,21 +481,27 @@ export async function deleteCategory(id: string): Promise<boolean> {
 // -------------------------------------------------------------
 
 export async function getBanners(includeInactive: boolean = false): Promise<Banner[]> {
-  let query = supabase
-    .from('banners')
-    .select('id, title, subtitle, desktop_image_url, mobile_image_url, link_url, button_text, display_order, is_active')
-    .order('display_order', { ascending: true });
+  return cachedQuery(
+    'banners:active',
+    async () => {
+      let query = supabase
+        .from('banners')
+        .select('id, title, subtitle, desktop_image_url, mobile_image_url, link_url, button_text, display_order, is_active')
+        .order('display_order', { ascending: true });
 
-  if (!includeInactive) {
-    query = query.eq('is_active', true);
-  }
+      if (!includeInactive) {
+        query = query.eq('is_active', true);
+      }
 
-  const { data, error } = await query;
-  if (error) {
-    console.error('Error fetching banners:', error.message);
-    return [];
-  }
-  return (data as Banner[]) || [];
+      const { data, error } = await query;
+      if (error) {
+        console.error('Error fetching banners:', error.message);
+        return [];
+      }
+      return (data as Banner[]) || [];
+    },
+    includeInactive
+  );
 }
 
 export async function createBanner(payload: Partial<Banner>): Promise<Banner | null> {
@@ -398,6 +513,7 @@ export async function createBanner(payload: Partial<Banner>): Promise<Banner | n
 
   if (error) throw new Error(error.message);
 
+  invalidateCache('banners:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_banners_updated'));
   }
@@ -415,6 +531,7 @@ export async function updateBanner(id: string, payload: Partial<Banner>): Promis
 
   if (error) throw new Error(error.message);
 
+  invalidateCache('banners:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_banners_updated'));
   }
@@ -430,6 +547,7 @@ export async function deleteBanner(id: string): Promise<boolean> {
 
   if (error) throw new Error(error.message);
 
+  invalidateCache('banners:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_banners_updated'));
   }
@@ -620,17 +738,19 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     announcement_text: 'FREE DELIVERY in Islamabad & Rawalpindi on orders above Rs. 3,500!',
   };
 
-  const { data, error } = await supabase
-    .from('site_settings')
-    .select('*')
-    .eq('id', 1)
-    .maybeSingle();
+  return cachedQuery('site_settings:1', async () => {
+    const { data, error } = await supabase
+      .from('site_settings')
+      .select('*')
+      .eq('id', 1)
+      .maybeSingle();
 
-  if (error || !data) {
-    return defaultSettings;
-  }
+    if (error || !data) {
+      return defaultSettings;
+    }
 
-  return { ...defaultSettings, ...data };
+    return { ...defaultSettings, ...data };
+  });
 }
 
 export async function updateSiteSettings(payload: Partial<SiteSettings>): Promise<SiteSettings> {
@@ -644,6 +764,7 @@ export async function updateSiteSettings(payload: Partial<SiteSettings>): Promis
 
   if (error) throw new Error(error.message);
 
+  invalidateCache('site_settings:');
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('tp_settings_updated'));
   }

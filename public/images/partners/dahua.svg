@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 60" fill="none">
-  <text x="10" y="36" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#e30613" letter-spacing="0.5">dahua</text>
-  <text x="12" y="48" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#475569" letter-spacing="2.2">TECHNOLOGY</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
+    <circle cx="30" cy="30" r="14" stroke="#E30613" stroke-width="4.5" fill="none"/>
+    <circle cx="30" cy="30" r="5" fill="#E30613"/>
+    <text x="54" y="37" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#E30613" letter-spacing="1">DAHUA</text>
+    <text x="56" y="51" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#475569" letter-spacing="3">TECHNOLOGY</text>
+  </svg>

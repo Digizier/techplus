@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
-    <g transform="translate(15, 6)">
-      <!-- Huawei Petals Icon -->
-      <path d="M22 28 C22 18, 16 12, 16 12 C16 12, 10 18, 10 28 Z" fill="#cf0a2c" />
-      <path d="M22 28 C26 20, 24 14, 24 14 C24 14, 18 17, 16 26 Z" fill="#cf0a2c" opacity="0.9" />
-      <path d="M10 28 C6 20, 8 14, 8 14 C8 14, 14 17, 16 26 Z" fill="#cf0a2c" opacity="0.9" />
-      <path d="M22 28 C28 24, 29 18, 29 18 C29 18, 22 18, 18 26 Z" fill="#cf0a2c" opacity="0.8" />
-      <path d="M10 28 C4 24, 3 18, 3 18 C3 18, 10 18, 14 26 Z" fill="#cf0a2c" opacity="0.8" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
+    <g transform="translate(14, 8)">
+      <path d="M24 38 C24 22, 18 10, 18 10 C18 10, 12 22, 12 38 Z" fill="#CF0A2C"/>
+      <path d="M25 38 C32 24, 30 12, 30 12 C30 12, 22 18, 19 34 Z" fill="#CF0A2C" opacity="0.9"/>
+      <path d="M11 38 C4 24, 6 12, 6 12 C6 12, 14 18, 17 34 Z" fill="#CF0A2C" opacity="0.9"/>
+      <path d="M26 39 C37 32, 38 20, 38 20 C38 20, 27 22, 21 35 Z" fill="#CF0A2C" opacity="0.8"/>
+      <path d="M10 39 C-1 32, -2 20, -2 20 C-2 20, 9 22, 15 35 Z" fill="#CF0A2C" opacity="0.8"/>
     </g>
-    <text x="55" y="36" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="20" fill="#cf0a2c" letter-spacing="3">HUAWEI</text>
+    <text x="64" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#CF0A2C" letter-spacing="3">HUAWEI</text>
   </svg>
