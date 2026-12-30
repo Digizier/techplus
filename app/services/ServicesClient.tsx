@@ -302,15 +302,15 @@ export default function ServicesClient() {
 
   // Partner brands from Visiting Card
   const partnerBrands = [
-    { name: 'Huawei', file: 'huawei.svg', role: 'Solar Inverters & Power Solutions' },
+    { name: 'Huawei', file: 'huawei.png', role: 'Solar Inverters & Power Solutions' },
     { name: 'GoodWe', file: 'goodwe.svg', role: 'Smart Hybrid & On-Grid Inverters' },
-    { name: 'Jinko Solar', file: 'jinkosolar.svg', role: 'Tier-1 High-Efficiency PV Modules' },
+    { name: 'Jinko Solar', file: 'jinkosolar.png', role: 'Tier-1 High-Efficiency PV Modules' },
     { name: 'Hikvision', file: 'hikvision.svg', role: 'HD Security & IP Surveillance' },
-    { name: 'Dahua', file: 'dahua.svg', role: 'AI Cameras & Biometric Attendance' },
-    { name: 'TP-Link', file: 'tplink.svg', role: 'Enterprise Routers & Access Points' },
-    { name: 'Panasonic', file: 'panasonic.svg', role: 'PABX Intercoms & Communication' },
-    { name: 'Knox', file: 'knox.svg', role: 'Residential Solar Inverters' },
-    { name: 'SAJ', file: 'saj.svg', role: 'Smart Solar & Storage Solutions' },
+    { name: 'Dahua', file: 'dahua.png', role: 'AI Cameras & Biometric Attendance' },
+    { name: 'TP-Link', file: 'tplink.png', role: 'Enterprise Routers & Access Points' },
+    { name: 'Panasonic', file: 'panasonic.png', role: 'PABX Intercoms & Communication' },
+    { name: 'Knox', file: 'knox.png', role: 'Residential Solar Inverters' },
+    { name: 'SAJ', file: 'saj.png', role: 'Smart Solar & Storage Solutions' },
     { name: 'LG', file: 'lg.svg', role: 'HVAC & Electronic Component Systems' },
   ];
 
@@ -724,9 +724,7 @@ export default function ServicesClient() {
                 <img
                   src={`/images/partners/${brand.file}`}
                   alt={`${brand.name} partner Techplus`}
-                  width={140}
-                  height={42}
-                  className="max-h-9 max-w-full object-contain"
+                  className="max-h-9 max-w-[140px] w-auto h-auto object-contain"
                 />
               </div>
               <span className="text-[10px] font-semibold text-slate-500 block leading-tight">

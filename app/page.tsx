@@ -170,27 +170,27 @@ export default function HomePage() {
   }, [homeCategories]);
 
   const partnerBrandsRow1 = [
-    { name: 'Huawei', file: 'huawei.svg' },
+    { name: 'Huawei', file: 'huawei.png' },
     { name: 'GoodWe', file: 'goodwe.svg' },
-    { name: 'Jinko Solar', file: 'jinkosolar.svg' },
-    { name: 'SAJ', file: 'saj.svg' },
+    { name: 'Jinko Solar', file: 'jinkosolar.png' },
+    { name: 'SAJ', file: 'saj.png' },
     { name: 'Hikvision', file: 'hikvision.svg' },
-    { name: 'Dahua Technology', file: 'dahua.svg' },
-    { name: 'TP-Link', file: 'tplink.svg' },
-    { name: 'Knox', file: 'knox.svg' },
+    { name: 'Dahua Technology', file: 'dahua.png' },
+    { name: 'TP-Link', file: 'tplink.png' },
+    { name: 'Knox', file: 'knox.png' },
   ];
 
   const partnerBrandsRow2 = [
-    { name: 'Samsung', file: 'samsung.svg' },
+    { name: 'Samsung', file: 'samsung.png' },
     { name: 'LG', file: 'lg.svg' },
-    { name: 'Panasonic', file: 'panasonic.svg' },
+    { name: 'Panasonic', file: 'panasonic.png' },
     { name: 'Daikin', file: 'daikin.svg' },
     { name: 'Mitsubishi Electric', file: 'mitsubishi.svg' },
-    { name: 'Haier', file: 'haier.svg' },
+    { name: 'Haier', file: 'haier.png' },
     { name: 'Gree', file: 'gree.svg' },
-    { name: 'Kenwood', file: 'kenwood.svg' },
+    { name: 'Kenwood', file: 'kenwood.png' },
     { name: 'Dawlance', file: 'dawlance.svg' },
-    { name: 'PEL', file: 'pel.svg' },
+    { name: 'PEL', file: 'pel.png' },
   ];
 
   // Smooth continuous auto-scrolling for categories
