@@ -287,20 +287,20 @@ export default function ProfileClient() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {partnerBrands.map((brand, bIdx) => (
             <div
               key={bIdx}
-              className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs flex flex-col items-center justify-center text-center space-y-2 hover:border-brand-500 transition-all"
+              className="bg-white rounded-xl p-3 sm:p-3.5 border border-slate-200 shadow-2xs flex flex-col items-center justify-center text-center space-y-1.5 hover:border-brand-500 transition-all"
             >
-              <div className="h-12 w-full flex items-center justify-center">
+              <div className="h-10 w-full flex items-center justify-center">
                 <img
                   src={`/images/partners/${brand.file}`}
                   alt={`${brand.name} partner Techplus`}
-                  className="max-h-9 max-w-[140px] w-auto h-auto object-contain"
+                  className="max-h-7 max-w-[115px] w-auto h-auto object-contain"
                 />
               </div>
-              <span className="text-[10px] font-semibold text-slate-500 block leading-tight">
+              <span className="text-[11px] font-bold text-slate-600 block leading-tight">
                 {brand.role}
               </span>
             </div>

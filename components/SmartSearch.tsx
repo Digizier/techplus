@@ -214,15 +214,15 @@ export default function SmartSearch({ isMobile = false, onNavigate }: SmartSearc
                       />
                     </div>
                     <div className="flex-1 min-w-0 text-left">
-                      <h4 className="text-xs font-bold text-slate-900 truncate group-hover:text-brand-600">
+                      <h4 className="text-xs sm:text-sm font-extrabold text-slate-950 truncate group-hover:text-brand-600">
                         {product.title}
                       </h4>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-xs font-black text-slate-900">
+                        <span className="text-xs sm:text-sm font-black text-slate-950">
                           Rs. {product.price.toLocaleString()}
                         </span>
                         {product.regular_price && product.regular_price > product.price && (
-                          <span className="text-[10px] text-slate-400 line-through">
+                          <span className="text-[11px] font-bold text-slate-500 line-through">
                             Rs. {product.regular_price.toLocaleString()}
                           </span>
                         )}

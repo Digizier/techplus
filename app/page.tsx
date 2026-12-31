@@ -345,10 +345,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Large International Brand Logos — Dual-Direction Moving Rows */}
+      {/* 3. International Brand Logos — Dual-Direction Mid-Size Moving Rows */}
       <section
         aria-label="Official Partner Brands"
-        className="bg-white rounded-2xl md:rounded-3xl border border-slate-200/90 py-4 sm:py-5 px-3 sm:px-5 shadow-2xs overflow-hidden space-y-3 marquee-track"
+        className="bg-white rounded-2xl border border-slate-200/90 py-3 sm:py-3.5 px-3 sm:px-4 shadow-2xs overflow-hidden space-y-2.5 marquee-track"
       >
         <div className="flex items-center justify-between px-1">
           <div>
@@ -356,23 +356,23 @@ export default function HomePage() {
               Trusted International Partners &amp; Service Brands
             </span>
           </div>
-          <span className="text-xs font-bold text-slate-500 hidden sm:inline">
+          <span className="text-[11px] sm:text-xs font-bold text-slate-500 hidden sm:inline">
             Genuine Parts &amp; Authorized Systems
           </span>
         </div>
 
         {/* Row 1: Right to Left (Solar, Security & Power Partners) */}
         <div className="overflow-hidden">
-          <div className="animate-marquee-rtl items-center gap-3 sm:gap-4">
+          <div className="animate-marquee-rtl items-center gap-2.5 sm:gap-3">
             {[...partnerBrandsRow1, ...partnerBrandsRow1].map((brand, idx) => (
               <div
                 key={`r1-${brand.name}-${idx}`}
-                className="h-16 sm:h-20 w-44 sm:w-52 md:w-56 px-4 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200/80 hover:border-brand-400 flex items-center justify-center shrink-0 transition-all shadow-2xs"
+                className="h-11 sm:h-12 md:h-[52px] w-28 sm:w-32 md:w-36 px-2.5 sm:px-3.5 bg-slate-50 hover:bg-white rounded-xl border border-slate-200/80 hover:border-brand-400 flex items-center justify-center shrink-0 transition-all shadow-2xs"
               >
                 <img
                   src={`/images/partners/${brand.file}`}
                   alt={brand.name}
-                  className="max-h-10 sm:max-h-12 max-w-full w-auto h-auto object-contain"
+                  className="max-h-6 sm:max-h-7 md:max-h-[30px] max-w-full w-auto h-auto object-contain"
                 />
               </div>
             ))}
@@ -381,16 +381,16 @@ export default function HomePage() {
 
         {/* Row 2: Left to Right (Global Appliances, HVAC & Electronics Brands) */}
         <div className="overflow-hidden">
-          <div className="animate-marquee-ltr items-center gap-3 sm:gap-4">
+          <div className="animate-marquee-ltr items-center gap-2.5 sm:gap-3">
             {[...partnerBrandsRow2, ...partnerBrandsRow2].map((brand, idx) => (
               <div
                 key={`r2-${brand.name}-${idx}`}
-                className="h-16 sm:h-20 w-44 sm:w-52 md:w-56 px-4 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200/80 hover:border-brand-400 flex items-center justify-center shrink-0 transition-all shadow-2xs"
+                className="h-11 sm:h-12 md:h-[52px] w-28 sm:w-32 md:w-36 px-2.5 sm:px-3.5 bg-slate-50 hover:bg-white rounded-xl border border-slate-200/80 hover:border-brand-400 flex items-center justify-center shrink-0 transition-all shadow-2xs"
               >
                 <img
                   src={`/images/partners/${brand.file}`}
                   alt={brand.name}
-                  className="max-h-10 sm:max-h-12 max-w-full w-auto h-auto object-contain"
+                  className="max-h-6 sm:max-h-7 md:max-h-[30px] max-w-full w-auto h-auto object-contain"
                 />
               </div>
             ))}

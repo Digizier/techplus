@@ -265,46 +265,46 @@ export default function ProductDetailClient({
           </div>
 
           {/* Pricing */}
-          <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-baseline gap-3">
-            <span className="text-2xl md:text-4xl font-black text-slate-900">
+          <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 flex flex-wrap items-baseline gap-3">
+            <span className="text-3xl md:text-4xl font-black text-slate-950 tracking-tight">
               Rs. {product.price.toLocaleString()}
             </span>
             {hasDiscount && (
-              <span className="text-sm md:text-base text-slate-400 line-through font-semibold">
+              <span className="text-base md:text-lg text-slate-500 line-through font-bold">
                 Rs. {product.regular_price!.toLocaleString()}
               </span>
             )}
             {hasDiscount && (
-              <span className="text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-md">
+              <span className="text-xs sm:text-sm font-extrabold text-red-700 bg-red-50 border border-red-100 px-2.5 py-0.5 rounded-md">
                 Save Rs. {(product.regular_price! - product.price).toLocaleString()}
               </span>
             )}
           </div>
 
           {/* Quantity Selector */}
-          <div className="flex items-center gap-4 pt-2">
-            <span className="text-xs font-bold text-slate-700">Quantity:</span>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <span className="text-xs sm:text-sm font-extrabold text-slate-900">Quantity:</span>
             <div className="flex items-center border border-slate-300 rounded-xl bg-white overflow-hidden shadow-xs">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors"
+                className="px-3 py-2 text-slate-700 hover:bg-slate-100 transition-colors"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
-              <span className="px-4 py-1 text-sm font-bold text-slate-900">
+              <span className="px-4 py-1 text-sm font-black text-slate-950">
                 {quantity}
               </span>
               <button
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
-                className="px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors"
+                className="px-3 py-2 text-slate-700 hover:bg-slate-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
             </div>
-            <span className="text-xs text-slate-400">
-              Total: <strong>Rs. {(product.price * quantity).toLocaleString()}</strong>
+            <span className="text-xs sm:text-sm font-bold text-slate-700">
+              Total: <strong className="font-black text-slate-950">Rs. {(product.price * quantity).toLocaleString()}</strong>
             </span>
           </div>
 
@@ -346,41 +346,41 @@ export default function ProductDetailClient({
           <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-center">
             <div className="p-3 bg-slate-50 rounded-xl">
               <Truck className="w-5 h-5 text-brand-600 mx-auto mb-1" />
-              <div className="text-[11px] font-bold text-slate-800">Fast Delivery</div>
-              <div className="text-[10px] text-slate-400">2-5 Working Days</div>
+              <div className="text-xs font-extrabold text-slate-900">Fast Delivery</div>
+              <div className="text-[11px] font-semibold text-slate-600">2-5 Working Days</div>
             </div>
             <div className="p-3 bg-slate-50 rounded-xl">
               <ShieldCheck className="w-5 h-5 text-emerald-600 mx-auto mb-1" />
-              <div className="text-[11px] font-bold text-slate-800">100% Genuine</div>
-              <div className="text-[10px] text-slate-400">Pure Copper Quality</div>
+              <div className="text-xs font-extrabold text-slate-900">100% Genuine</div>
+              <div className="text-[11px] font-semibold text-slate-600">Pure Copper Quality</div>
             </div>
             <div className="p-3 bg-slate-50 rounded-xl">
               <Package className="w-5 h-5 text-blue-600 mx-auto mb-1" />
-              <div className="text-[11px] font-bold text-slate-800">Cash on Delivery</div>
-              <div className="text-[10px] text-slate-400">Pay at Your Doorstep</div>
+              <div className="text-xs font-extrabold text-slate-900">Cash on Delivery</div>
+              <div className="text-[11px] font-semibold text-slate-600">Pay at Your Doorstep</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* 3. Detailed Description Section */}
-      <div className="bg-white rounded-3xl p-6 md:p-10 border border-slate-100 shadow-xs space-y-4">
-        <h2 className="text-lg md:text-xl font-black text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+      <div className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200/80 shadow-xs space-y-4">
+        <h2 className="text-lg md:text-xl font-black text-slate-950 border-b border-slate-100 pb-3 flex items-center gap-2">
           <Wrench className="w-5 h-5 text-brand-600" />
           <span>Product Specifications & Description</span>
         </h2>
-        <div className="text-xs md:text-sm text-slate-700 leading-relaxed whitespace-pre-line space-y-2">
+        <div className="text-sm md:text-base font-bold text-slate-800 leading-relaxed whitespace-pre-line space-y-2.5">
           {product.description || product.short_description || 'Authentic industrial grade tool with full copper winding.'}
         </div>
       </div>
 
       {/* 3b. SEO H2 Section: Technical Durability & Voltage Resistance */}
-      <div className="bg-white rounded-3xl p-6 md:p-10 border border-slate-100 shadow-xs space-y-4">
-        <h2 className="text-lg md:text-xl font-black text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+      <div className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200/80 shadow-xs space-y-4">
+        <h2 className="text-lg md:text-xl font-black text-slate-950 border-b border-slate-100 pb-3 flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-emerald-600" />
           <span>Why Buy From Techplus: Pure Copper Motors & Field Testing</span>
         </h2>
-        <div className="text-xs md:text-sm text-slate-700 leading-relaxed space-y-3 font-normal">
+        <div className="text-sm md:text-[15px] text-slate-800 leading-relaxed space-y-3 font-semibold">
           <p>
             Every power tool and hardware kit we dispatch is bench-inspected by master technicians in our Islamabad workshop. Unlike cheap aluminum-wound alternatives that overheat and burn out during Pakistani summer voltage drops, our equipment uses genuine pure copper field coils, double-insulated armatures, and hardened alloy gearing built to withstand demanding job-site duty.
           </p>
@@ -391,12 +391,12 @@ export default function ProductDetailClient({
       </div>
 
       {/* 3c. SEO H2 Section: Delivery & Warranty Assurance */}
-      <div className="bg-white rounded-3xl p-6 md:p-10 border border-slate-100 shadow-xs space-y-4">
-        <h2 className="text-lg md:text-xl font-black text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+      <div className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200/80 shadow-xs space-y-4">
+        <h2 className="text-lg md:text-xl font-black text-slate-950 border-b border-slate-100 pb-3 flex items-center gap-2">
           <Truck className="w-5 h-5 text-brand-600" />
           <span>Nationwide Cash on Delivery with Open Parcel Inspection & 7-Day Warranty</span>
         </h2>
-        <div className="text-xs md:text-sm text-slate-700 leading-relaxed space-y-3 font-normal">
+        <div className="text-sm md:text-[15px] text-slate-800 leading-relaxed space-y-3 font-semibold">
           <p>
             We eliminate online shopping hesitation across Pakistan with our transparent <strong>open parcel policy</strong>. When the courier rider delivers your package anywhere from Karachi to Peshawar, you have the full right to open the flyer, verify the tool, inspect the accessories, and check physical condition before handing over cash.
           </p>

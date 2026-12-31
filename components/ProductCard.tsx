@@ -110,7 +110,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <Link href={`/product/${product.slug}`} className="block">
-            <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm md:text-[15px] line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug min-h-[2.25rem] sm:min-h-[2.6rem]">
+            <h3 className="font-extrabold text-slate-950 text-[13px] sm:text-sm md:text-[15px] line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug min-h-[2.35rem] sm:min-h-[2.65rem]">
               {product.title}
             </h3>
           </Link>
@@ -118,12 +118,12 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Pricing & CTA */}
         <div className="pt-2.5 sm:pt-3 border-t border-slate-100 mt-2.5 sm:mt-3">
-          <div className="flex items-baseline gap-1.5 mb-2.5">
-            <span className="text-base sm:text-lg md:text-xl font-black text-slate-950 tracking-tight">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2.5">
+            <span className="text-[17px] sm:text-lg md:text-xl font-black text-slate-950 tracking-tight">
               Rs. {product.price.toLocaleString()}
             </span>
             {hasDiscount && (
-              <span className="text-xs sm:text-sm font-semibold text-slate-400 line-through">
+              <span className="text-xs sm:text-sm font-bold text-slate-500 line-through">
                 Rs. {product.regular_price!.toLocaleString()}
               </span>
             )}

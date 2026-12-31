@@ -151,11 +151,11 @@ export default function CartDrawer() {
                       <Link
                         href={`/product/${product.slug}`}
                         onClick={() => setIsDrawerOpen(false)}
-                        className="text-xs md:text-sm font-bold text-slate-900 line-clamp-2 hover:text-brand-600 leading-snug"
+                        className="text-sm font-extrabold text-slate-950 line-clamp-2 hover:text-brand-600 leading-snug"
                       >
                         {product.title}
                       </Link>
-                      <div className="text-xs font-semibold text-slate-800 mt-1">
+                      <div className="text-sm font-extrabold text-slate-950 mt-1">
                         Rs. {product.price.toLocaleString()}
                       </div>
                     </div>
@@ -182,7 +182,7 @@ export default function CartDrawer() {
                         </button>
                       </div>
 
-                      <span className="text-xs font-extrabold text-slate-900">
+                      <span className="text-sm font-black text-slate-950">
                         Rs. {(product.price * quantity).toLocaleString()}
                       </span>
                     </div>
@@ -237,28 +237,28 @@ export default function CartDrawer() {
               </form>
 
               {/* Price Breakdown */}
-              <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-200">
+              <div className="space-y-1.5 text-xs sm:text-sm font-semibold text-slate-700 pt-2 border-t border-slate-200">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-slate-900">Rs. {subtotal.toLocaleString()}</span>
+                  <span className="font-bold text-slate-950">Rs. {subtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Shipping Fee</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-bold text-slate-950">
                     {shippingFee === 0 ? (
-                      <span className="text-emerald-600 uppercase font-bold">Free</span>
+                      <span className="text-emerald-600 uppercase font-extrabold">Free</span>
                     ) : (
                       `Rs. ${shippingFee.toLocaleString()}`
                     )}
                   </span>
                 </div>
                 {appliedCoupon && (
-                  <div className="flex justify-between text-emerald-600 font-semibold">
+                  <div className="flex justify-between text-emerald-700 font-bold">
                     <span>Discount ({appliedCoupon.code})</span>
                     <span>-Rs. {appliedCoupon.discount.toLocaleString()}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-sm md:text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                <div className="flex justify-between text-base font-black text-slate-950 pt-2 border-t border-slate-200">
                   <span>Grand Total</span>
                   <span className="text-brand-600">Rs. {grandTotal.toLocaleString()}</span>
                 </div>
